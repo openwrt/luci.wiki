@@ -4,7 +4,7 @@ Major parts especially core parts of LuCI are licensed under the Apache License.
 However there are some parts licensed under different licenses like GNU LGPL or GNU GPL.
 Files not licensed under the Apache License contain a notice in the sourcecode or in a upper-level module directory.
 
-{{{
+<pre>
 LuCI - Lua Development Framework
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,4 +22,4 @@ limitations under the License.
 Contains code from:
 * coxpcall        - Copyright 2005 Kepler Project (www.keplerproject.org)
 * ltn12/luasocket - Copyright 2004-2007 Diego Nehab
-}}}
+</pre>
