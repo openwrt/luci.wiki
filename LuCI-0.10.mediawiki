@@ -1,6 +1,3 @@
-[[PageOutline(2-5, Table of Contents, floated)]]
-
-
 = New in LuCI 0.10 =
 
 This document describes new features and incompatibilities to LuCI 0.9.x.
@@ -29,10 +26,10 @@ translatef("Some formatted Text: %d", 123)
 Likewise for templates:
 
 <pre>
-<!-- old style: -->
+<<nowiki>!</nowiki>-- old style: -->
 <%:some_text Some Text%>
 
-<!-- new style: -->
+<<nowiki>!</nowiki>-- new style: -->
 <%:Some Text%>
 </pre>
 
@@ -105,7 +102,7 @@ opt = section:option(Value, "optname", "Title Text")
 opt.datatype = "ip4addr"
 </pre>
 
-User provided data is validated once on the frontend via !JavaScript and on the server side prior to saving it.
+User provided data is validated once on the frontend via JavaScript and on the server side prior to saving it.
 A list of possible datatypes can be found in the [http://luci.subsignal.org/trac/browser/luci/branches/luci-0.10/libs/web/luasrc/cbi/datatypes.lua#L26 luci.cbi.datatypes] class.
 
 === Validation ===
@@ -127,7 +124,7 @@ end
 === Tabs ===
 
 It is now possible to break up CBI sections into multiple tabs to better organize longer forms.
-The !TypedSection and !NamedSection classes gained two new functions to define tabs, ''tab()'' and ''taboption()''.
+The TypedSection and NamedSection classes gained two new functions to define tabs, ''tab()'' and ''taboption()''.
 
 <pre>
 sct = map:section(TypedSection, "name", "type", "Title Text")
@@ -140,18 +137,17 @@ opt = sct:taboption("general", Value, "optname", "Title Text")
 </pre>
 
 The ''tab()'' function is declares a new tab and takes up to three arguments:
-  * Internal name of the tab, must be unique within the section
-  * Title text of the tab
-  * Optional description text for the tab
+* Internal name of the tab, must be unique within the section
+* Title text of the tab
+* Optional description text for the tab
 
 The ''taboption()'' function wraps ''option()'' and assigns the option object to the given tab.
 It takes up to five arguments:
-
-  * Name of the tab to assign the option to
-  * Option type, e.g. Value or !DynamicList
-  * Option name
-  * Title text of the option
-  * Optional description text of the option
+* Name of the tab to assign the option to
+* Option type, e.g. Value or DynamicList
+* Option name
+* Title text of the option
+* Optional description text of the option
 
 If tabs are used within a particular section, the ''option()'' function must not be used,
 doing so results in undefined behaviour.
@@ -170,19 +166,35 @@ end
 </pre>
 
 The following hooks are defined:
-
-|| on_cancel || The user pressed cancel within a multi-step Delegator or a !SimpleForm instance || 
-|| on_init || The CBI is about to render the Map object ||
-|| on_parse || The CBI is about to read received HTTP form values ||
-|| on_save, on_before_save || The CBI is about to save modified UCI configuration files ||
-|| on_after_save || Modified UCI configuration files just got saved
-|| on_before_commit || The CBI is about to commit the changes ||
-|| on_commit, on_after_commit, on_before_apply || Modified configurations got committed and the CBI is about to restart associated services ||
-|| on_apply, on_after_apply || All changes where completely applied (only works on Map instances with the apply_on_parse attribute set) ||
+{|
+| on_cancel 
+| The user pressed cancel within a multi-step Delegator or a SimpleForm instance 
+|-
+| on_init 
+| The CBI is about to render the Map object 
+|-
+| on_parse 
+| The CBI is about to read received HTTP form values 
+|-
+| on_save, on_before_save 
+| The CBI is about to save modified UCI configuration files 
+|-
+| on_after_save 
+| Modified UCI configuration files just got saved
+|-
+| on_before_commit 
+| The CBI is about to commit the changes 
+|-
+| on_commit, on_after_commit, on_before_apply 
+| Modified configurations got committed and the CBI is about to restart associated services 
+|-
+| on_apply, on_after_apply
+| All changes where completely applied (only works on Map instances with the apply_on_parse attribute set)
+|}
 
 === Sortable Tables ===
 
-!TypedSection instances which use the "cbi/tblsection" template may now use a new attribute ''sortable'' to allow the user to reorder table rows.
+TypedSection instances which use the "cbi/tblsection" template may now use a new attribute ''sortable'' to allow the user to reorder table rows.
 
 <pre>
 sct = map:section(TypedSection, "name", "type", "Title Text")
@@ -192,13 +204,11 @@ sct.sortable = true
 ...
 </pre>
 
-== !JavaScript ==
+== JavaScript ==
 
-The LuCI 0.10 branch introduced a new !JavaScript file ''xhr.js'' which provides support routines for XMLHttpRequest operations.
+The LuCI 0.10 branch introduced a new JavaScript file ''xhr.js'' which provides support routines for XMLHttpRequest operations.
 Each theme must include this file in the <head> area of the document for forms to work correctly.
 
 It should be included like this:
 
-<pre>
-<script type="text/javascript" src="<%=resource%>/xhr.js"></script>
-</pre>
+<tt><nowiki><script type="text/javascript" src="<%=resource%>/xhr.js"></script></nowiki></tt>
