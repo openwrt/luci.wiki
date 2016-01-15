@@ -16,9 +16,9 @@ The CGI-environment variable '''PATH_INFO''' will be used as the path in this di
 will be resolved to foo.bar.baz
 
 To register a function in the dispatching tree, you can use the '''entry'''-function of ''luci.dispatcher''. entry takes 4 arguments (2 are optional):
-{{{
+<pre>
 entry(path, target, title=nil, order=nil)
-}}}
+</pre>
 
 * '''path''' is a table that describes the position in the dispatching tree: For example a path of {"foo", "bar", "baz"} would insert your node in foo.bar.baz.
 * '''target''' describes the action that will be taken when a user requests the node. There are several predefined ones of which the 3 most important (call, template, cbi) are described later on on this page
@@ -39,13 +39,13 @@ Now that you know the basics about dispatching, we can start writing modules. Bu
 We assume you want to create a new application "myapp" with a module "mymodule".
 
 So you have to create a new subdirectory '''''lucidir''/controller/myapp''' with a file '''mymodule.lua''' with the following content:
-{{{
+<pre>
 module("luci.controller.myapp.mymodule", package.seeall)
 
 function index()
 
 end
-}}}
+</pre>
 
 The first line is required for Lua to correctly identify the module and create its scope.
 The index-Function will be used to register actions in the dispatching tree.
@@ -61,7 +61,7 @@ We assume you want to reuse your module myapp.mymodule that you begun in the las
 === Actions ===
 Reopen '''''lucidir''/controller/myapp/mymodule.lua''' and just add a function to it so that its content looks like this example:
 
-{{{
+<pre>
 module("luci.controller.myapp.mymodule", package.seeall)
 
 function index()
@@ -73,7 +73,7 @@ function action_tryme()
     luci.http.write("Haha, rebooting now...")
     luci.sys.reboot()
 end
-}}}
+</pre>
 
 And now type '''/cgi-bin/luci/click/here/now''' ('''[http://localhost:8080/luci/click/here/now]''' if you are using the development environment) in your browser.
 
@@ -86,17 +86,17 @@ If you only want to show the user a text or some interesting familiy photos it m
 
 Now let's create a little template '''''lucidir''/view/myapp-mymodule/helloworld.htm''' with the content:
 
-{{{
+<pre>
 <%+header%>
 <h1><%:Hello World%></h1> 
 <%+footer%>
-}}}
+</pre>
 
 
 and add the following line to the index-Function of your module file.
-{{{
+<pre>
 entry({"my", "new", "template"}, template("myapp-mymodule/helloworld"), "Hello world", 20).dependent=false
-}}}
+</pre>
 
 Now type '''/cgi-bin/luci/my/new/template''' ('''[http://localhost:8080/luci/my/new/template]''' if you are using the development environment) in your browser.
 
@@ -108,7 +108,7 @@ The CBI is one of the uber coolest features of LuCI. It creates a formular based
 
 So let's be serious at least for this paragraph and create a real pratical example '''''lucidir''/model/cbi/myapp-mymodule/netifaces.lua''' with the following contents:
 
-{{{
+<pre>
 m = Map("network", "Network") -- We want to edit the uci config file /etc/config/network
 
 s = m:section(TypedSection, "interface", "Interfaces") -- Especially the "interface"-sections
@@ -145,11 +145,11 @@ gw:depends("proto", "static")
 gw.rmempty = true -- Remove entry if it is empty
 
 return m -- Returns the map
-}}}
+</pre>
 
 and of course don't forget to add something like this to your module's index-Function.
-{{{
+<pre>
 entry({"admin", "network", "interfaces"}, cbi("myapp-mymodule/netifaces"), "Network interfaces", 30).dependent=false
-}}}
+</pre>
 
 There are many more features, see [[Documentation/CBI the CBI reference]] and the modules shipped with LuCI.

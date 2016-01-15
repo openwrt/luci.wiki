@@ -10,7 +10,7 @@ All segments of the file are 4 Byte aligned to ease reading and processing of th
 Only unsigned 32bit integers are used and stored in network byte order, so an implementation has to use htonl() to properly read them.
 
 Schema:
-{{{
+<pre>
 <file:
   <payload:
     <entry #1: 4 byte aligned data>
@@ -49,7 +49,7 @@ Schema:
 
   <uint32_t: offset of the begin of index table>
 >
-}}}
+</pre>
 
 
 == Processing ==
@@ -82,7 +82,7 @@ In order to process a LMO file, an implementation would have to do the following
 
 The current LuCI-LMO implementation uses the "Super Fast Hash" function which was kindly put in the public domain by it's original author. See http://www.azillionmonkeys.com/qed/hash.html for details. Below is the C-Implementation of this function:
 
-{{{
+<pre>
 #if (defined(__GNUC__) && defined(__i386__))
 #define sfh_get16(d) (*((const uint16_t *) (d)))
 #else
@@ -135,7 +135,7 @@ uint32_t sfh_hash(const char * data, int len)
 
 	return hash;
 }
-}}}
+</pre>
 
 == Reference Implementation ==
 

@@ -15,13 +15,13 @@ The contents of a module directory are as follows:
 
 === Makefile ===
 This is the module's makefile. If the module just contains Lua sourcecode or resources then the following Makefile should suffice.
-{{{
+<pre>
 include ../../build/config.mk
 include ../../build/module.mk
-}}}
+</pre>
 
 If you have C(++) code in your module your Makefile should at least contain the following things.
-{{{
+<pre>
 include ../../build/config.mk
 include ../../build/gccconfig.mk
 include ../../build/module.mk
@@ -32,7 +32,7 @@ compile:
 
 clean: luaclean
     # Commands to clean your compiled objects
-}}}
+</pre>
  
 
 === src ===
@@ -65,31 +65,31 @@ If you want to add your module to the LuCI OpenWRT feed you have to add several 
 For a Web UI applications this is:
 
 A package description:
-{{{
+<pre>
 define Package/luci-app-YOURMODULE
   $(call Package/luci/webtemplate)
   DEPENDS+=+some-package +some-other-package
   TITLE:=SHORT DESCRIPTION OF YOURMODULE
 endef
 
-}}}
+</pre>
 
 A package installation target:
-{{{
+<pre>
 define Package/luci-app-YOURMODULE/install
         $(call Package/luci/install/template,$(1),applications/YOURMODULE)
 endef
-}}}
+</pre>
 
 A module build instruction:
-{{{
+<pre>
 ifneq ($(CONFIG_PACKAGE_luci-app-YOURMODULE),)
         PKG_SELECTED_MODULES+=applications/YOURMODULE
 endif
-}}}
+</pre>
 
 
 A build package call:
-{{{
+<pre>
 $(eval $(call BuildPackage,luci-app-YOURMODULE))
-}}}
+</pre>

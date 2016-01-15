@@ -13,52 +13,52 @@ By adding a '''-''' right after the opening '''<%''' every whitespace before the
 == Builtin functions and markups ==
 === Including Lua code ===
 '''Markup:'''
-{{{
+<pre>
 <% code %>
-}}}
+</pre>
 
 
 === Writing variables and function values ===
 '''Syntax:'''
-{{{
+<pre>
 <% write (value) %>
-}}}
+</pre>
 
 '''Short-Markup:'''
-{{{
+<pre>
 <%=value%>
-}}}
+</pre>
 
 === Including templates ===
 '''Syntax:'''
-{{{
+<pre>
 <% include (templatename) %>
-}}}
+</pre>
 
 '''Short-Markup:'''
-{{{
+<pre>
 <%+templatename%>
-}}}
+</pre>
 
 
 === Translating ===
 '''Syntax:'''
-{{{
+<pre>
 <%= translate("Text to translate") %>
-}}}
+</pre>
 
 
 '''Short-Markup:'''
-{{{
+<pre>
 <%:Text to translate%>
-}}}
+</pre>
 
 
 === Commenting ===
 '''Markup:'''
-{{{
+<pre>
 <%# comment %>
-}}}
+</pre>
 
 == Builtin constants ==
 ||'''Name'''||'''Value'''||
