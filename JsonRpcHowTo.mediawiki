@@ -1,4 +1,4 @@
-= !HowTo: Using the JSON-RPC API =
+= HowTo: Using the JSON-RPC API =
 LuCI provides some of its libraries to external applications through a JSON-RPC API.
 This Howto shows how to use it and provides information about available functions.
 
