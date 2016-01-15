@@ -1,0 +1,19 @@
+= Download =
+
+== Stable Releases ==
+
+There are no fixed releases but branches tied to the corresponding OpenWrt release.
+At the time of writing the current stable branch is <tt>for-15.05</tt> which is used by the OpenWrt 15.05 release series.
+
+You can checkout the branch via Git using:
+
+ git clone https://github.com/openwrt/luci.git
+ git checkout luci-0.12
+
+== Development Master ==
+
+You can checkout the current working branch with:
+
+ git clone https://github.com/openwrt/luci.git
+
+or use the [https://github.com/openwrt/luci Github Source Browser]
