@@ -56,9 +56,9 @@ tr("some_key", "Some Text")
 === Translation File Format ===
 
 Translation catalogs are now maintained in *.po format files. During build those get translated
-into [http://luci.subsignal.org/trac/wiki/Documentation/LMO *.lmo archives].
+into [*.lmo archives](http://luci.subsignal.org/trac/wiki/Documentation/LMO).
 
-LuCI ships a [http://luci.subsignal.org/trac/browser/luci/branches/luci-0.10/build/i18n-lua2po.pl utility script]
+LuCI ships a [utility script](http://luci.subsignal.org/trac/browser/luci/branches/luci-0.10/build/i18n-lua2po.pl)
 in the build/ directory to convert old Lua translation files to the *.po format. The generated *.po files should
 be placed in the appropriate subdirectories within the top po/ file in the LuCI source tree.
 
@@ -106,7 +106,7 @@ opt.datatype = "ip4addr"
 }}}
 
 User provided data is validated once on the frontend via !JavaScript and on the server side prior to saving it.
-A list of possible datatypes can be found in the [http://luci.subsignal.org/trac/browser/luci/branches/luci-0.10/libs/web/luasrc/cbi/datatypes.lua#L26 luci.cbi.datatypes] class.
+A list of possible datatypes can be found in the [luci.cbi.datatypes](http://luci.subsignal.org/trac/browser/luci/branches/luci-0.10/libs/web/luasrc/cbi/datatypes.lua#L26) class.
 
 === Validation ===
 
