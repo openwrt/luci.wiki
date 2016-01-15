@@ -6,10 +6,23 @@ In order to use the commands below you need to have the ''gettext'' utilities ('
 == Rebuild po files ==
 If you want to rebuild the translations after you made changes to a package this is an easy way:
 
- ./build/i18n-scan.pl applications/luci-app-example > applications/luci-app-example/po/templates/example.pot
+ ./build/i18n-scan.pl applications/luci-app-example \
+     > applications/luci-app-example/po/templates/example.pot
  ./build/i18n-update.pl
 
 '''Note:''' The translation catalog for the base system covers multiple components, use the following commands to update it:
 
  ./build/mkbasepot.sh
  ./build/i18n-update.pl
+
+== Convert a single ''.po'' file to a ''.lmo'' file ==
+
+In order to quickly convert a <tt>.po</tt> file to LMO format for testing on the target system use the ''po2lmo'' utility shipped with the ''luci-base'' module:
+
+ $ cd modules/luci-base/src/
+ $ make po2lmo
+ cc -c -o po2lmo.o po2lmo.c
+ cc -c -o template_lmo.o template_lmo.c
+ cc -o po2lmo po2lmo.o template_lmo.o
+ $ ./po2lmo
+ Usage: ./po2lmo input.po output.lmo
