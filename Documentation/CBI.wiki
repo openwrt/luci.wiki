@@ -24,7 +24,7 @@ Creates a new section
 
 == class NamedSection (''name'', ''type'', ''title'', ''description'') ==
 An object describing an UCI section selected by the name.
-Use [[#section-sectionclass-|Map:section(NamedSection, ''name'', ''type'', ''title'', ''description'')]] to instantiate.
+Use [[CBI#section-sectionclass-|Map:section(NamedSection, ''name'', ''type'', ''title'', ''description'')]] to instantiate.
 * '''name''': section name
 * '''type''': section type
 * '''title''': The title shown in the UI
@@ -49,7 +49,7 @@ Creates a new option
 
 == class TypedSection (''type'', ''title'', ''description'') ==
 An object describing a group of UCI sections selected by their type.
-Use [[#section-sectionclass-|Map:section(TypedSection, ''type'', ''title'', ''description'')]] to instantiate.
+Use [[CBI#section-sectionclass-|Map:section(TypedSection, ''type'', ''title'', ''description'')]] to instantiate.
 * '''type''': section type
 * '''title''': The title shown in the UI
 * '''description''': description shown in the UI
@@ -84,7 +84,7 @@ Creates a new option
 
 == class Value (''option'', ''title'', ''description'') ==
 An object describing an option in a section of a UCI File. Creates a standard text field in the formular.
-Use [[#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[#A-option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
+Use [[CBI#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[CBI#A-option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
 * '''option''': section name
 * '''title''': The title shown in the UI
 * '''description''': description shown in the UI
@@ -116,7 +116,7 @@ If you call this function several times the dependencies will be linked with '''
 
 == class ListValue (''option'', ''title'', ''description'') ==
 An object describing an option in a section of a UCI File. Creates a list box in the formular.
-Use [[#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[#A-option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
+Use [[CBI#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[CBI#A-option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
 * '''option''': section name
 * '''title''': The title shown in the UI
 * '''description''': description shown in the UI
@@ -149,7 +149,7 @@ Adds an entry to the selection list
 
 == class Flag (''option'', ''title'', ''description'') ==
 An object describing an option with two possible values in a section of a UCI File. Creates a checkbox field in the formular.
-Use [[#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[#A-option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
+Use [[CBI#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[CBI#A-option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
 * '''option''': section name
 * '''title''': The title shown in the UI
 * '''description''': description shown in the UI
@@ -181,7 +181,7 @@ If you call this function several times the dependencies will be linked with '''
 
 == class MultiValue (''option'', ''title'', ''description'') ==
 An object describing an option in a section of a UCI File. Creates several checkboxed as form fields.
-Use [[#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[#A-option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
+Use [[CBI#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[CBI#A-option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
 * '''option''': section name
 * '''title''': The title shown in the UI
 * '''description''': description shown in the UI
@@ -217,7 +217,7 @@ Adds an entry to the checkbox list
 
 == class DummyValue (''option'', ''title'', ''description'') ==
 An object describing an option in a section of a UCI File. Creates a readonly field in the form.
-Use [[#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[#A-option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
+Use [[CBI#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[CBI#A-option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
 * '''option''': section name
 * '''title''': The title shown in the UI
 * '''description''': description shown in the UI
