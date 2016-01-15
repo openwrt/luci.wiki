@@ -21,27 +21,27 @@ If your JSON-RPC client is Cookie-aware (like most browsers are) you will receiv
 The UCI-Library '''/rpc/uci''' offers functionality to interact with the Universal Configuration Interface.
 
 '''Exported Functions:'''
-* [(string) add(config, type)](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.add)
-* [(integer) apply(config)](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.apply)
-* [(object) changes([config])](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.changes)
-* [(boolean) commit(config)](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.commit)
-* [(boolean) delete(config, section[, option])](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.delete)
-* [(boolean) delete_all(config[, type])](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.delete_all)
-* [(array) foreach(config[, type])](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.foreach)
-* [(mixed) get(config, section[, option])](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.get)
-* [(object) get_all(config[, section])](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.get_all)
-* [(mixed) get_state(config, section[, option])](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.get)
-* [(boolean) revert(config)](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.revert)
-* [(name) section(config, type, name, values)](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.section)
-* [(boolean) set(config, section, option, value)](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.set)
-* [(boolean) tset(config, section, values)](http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.tset)
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.add (string) add(config, type)]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.apply (integer) apply(config)]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.changes (object) changes([config])]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.commit (boolean) commit(config)]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.delete (boolean) delete(config, section[, option])]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.delete_all (boolean) delete_all(config[, type])]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.foreach (array) foreach(config[, type])]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.get (mixed) get(config, section[, option])]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.get_all (object) get_all(config[, section])]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.get (mixed) get_state(config, section[, option])]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.revert (boolean) revert(config)]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.section (name) section(config, type, name, values)]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.set (boolean) set(config, section, option, value)]
+* [http://luci.subsignal.org/api/luci/modules/luci.model.uci.html#Cursor.tset (boolean) tset(config, section, values)]
 
 === fs ===
 The Filesystem library '''/rpc/fs''' offers functionality to interact with the filesystem on the host machine.
 
 '''Exported Functions:'''
 
-* [Complete luci.fs library](http://luci.subsignal.org/api/luci/modules/luci.fs.html)
+* [http://luci.subsignal.org/api/luci/modules/luci.fs.html Complete luci.fs library]
 
 '''Note:''' All functions are exported as they are except for ''readfile'' which encodes its return value in base64 and ''writefile'' which only accepts base64 encoded data as second argument. Note that both functions will only be available when the ''luasocket'' packet is installed on the hostsystem.
 
@@ -49,15 +49,15 @@ The Filesystem library '''/rpc/fs''' offers functionality to interact with the f
 The System library '''/rpc/sys''' offers functionality to interact with the operating system on the host machine.
 
 '''Exported Functions:'''
-* [Complete luci.sys library](http://luci.subsignal.org/api/luci/modules/luci.sys.html)
-* [Complete luci.sys.group library](http://luci.subsignal.org/api/luci/modules/luci.sys.group.html) with prefix '''group.'''
-* [Complete luci.sys.net library](http://luci.subsignal.org/api/luci/modules/luci.sys.net.html) with prefix '''net.'''
-* [Complete luci.sys.process library](http://luci.subsignal.org/api/luci/modules/luci.sys.process.html) with prefix '''process.'''
-* [Complete luci.sys.user library](http://luci.subsignal.org/api/luci/modules/luci.sys.user.html) with prefix '''user.'''
-* [Complete luci.sys.wifi library](http://luci.subsignal.org/api/luci/modules/luci.sys.wifi.html) with prefix '''wifi.'''
+* [http://luci.subsignal.org/api/luci/modules/luci.sys.html Complete luci.sys library]
+* [http://luci.subsignal.org/api/luci/modules/luci.sys.group.html Complete luci.sys.group library] with prefix '''group.'''
+* [http://luci.subsignal.org/api/luci/modules/luci.sys.net.html Complete luci.sys.net library] with prefix '''net.'''
+* [http://luci.subsignal.org/api/luci/modules/luci.sys.process.html Complete luci.sys.process library] with prefix '''process.'''
+* [http://luci.subsignal.org/api/luci/modules/luci.sys.user.html Complete luci.sys.user library] with prefix '''user.'''
+* [http://luci.subsignal.org/api/luci/modules/luci.sys.wifi.html Complete luci.sys.wifi library] with prefix '''wifi.'''
 
 === ipkg ===
 The IPKG library '''/rpc/ipkg''' offers functionality to interact with the package manager (IPKG or OPKG) on the host machine.
 
 '''Exported Functions:'''
-* [Complete luci.model.ipkg library](http://luci.subsignal.org/api/luci/modules/luci.model.ipkg.html)
+* [http://luci.subsignal.org/api/luci/modules/luci.model.ipkg.html Complete luci.model.ipkg library]

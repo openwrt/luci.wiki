@@ -2,7 +2,7 @@
 Here you'll find official references and howtos regarding the LuCI projects and libraries written by the LuCI Developers.
 
 === For Users ===
-* [official UCI-Documentation](http://wiki.openwrt.org/doc/uci)
+* [http://wiki.openwrt.org/doc/uci official UCI-Documentation]
 
 === For Developers ===
 * [wiki:Documentation/LuCI-0.10 Important changes in LuCI 0.10.x]
@@ -21,5 +21,5 @@ Here you'll find official references and howtos regarding the LuCI projects and 
 * [wiki:Documentation/LMO Reference: LMO file format]
 * [wiki:Documentation/LAR Reference: LAR archive format] (deprecated; unused)
 
-* [LuCI API-Documentation](http://luci.subsignal.org/api/luci/)
-* [Nixio API-Documentation](http://luci.subsignal.org/api/nixio/)
+* [http://luci.subsignal.org/api/luci/ LuCI API-Documentation]
+* [http://luci.subsignal.org/api/nixio/ Nixio API-Documentation]
