@@ -1,13 +1,9 @@
-= !HowTo: Write Modules =
+= HowTo: Write Modules =
 
-'''Note:''' If you plan to integrate your module into LuCI, you should read the [[Documentation/Modules Module Reference]] before.
+'''Note:''' If you plan to integrate your module into LuCI, you should read the [[Modules|Module Reference]] before.
 
 This tutorial describes how to write your own modules for the LuCI WebUI.
 For this tutorial we refer to your LuCI installation directory as '''lucidir''' (/usr/lib/lua/luci if you are working with an installed version) and assume your LuCI installation is reachable through your webserver via '''/cgi-bin/luci'''.
-
-If you are working with the development environment replace '''lucidir''' with '''''/path/to/your/luci/checkout''/applications/myapplication/luasrc''' (this is a default empty module you can use for your experiments) and your LuCI installation can probably be reached via http://localhost:8080/luci/ after you ran '''make runhttpd'''.
-
-
 
 == Show me the way (The dispatching process) ==
 To write a module you need to understand the basics of the dispatching process in LuCI.
@@ -75,7 +71,7 @@ function action_tryme()
 end
 </pre>
 
-And now type '''/cgi-bin/luci/click/here/now''' ('''[http://localhost:8080/luci/click/here/now]''' if you are using the development environment) in your browser.
+And now type '''/cgi-bin/luci/click/here/now''' ('''[http://192.168.1.1/luci/click/here/now]''' on your OpenWrt system) in your browser.
 
 You see these action functions simple have to be added to a dispatching entry.
 
@@ -98,9 +94,9 @@ and add the following line to the index-Function of your module file.
 entry({"my", "new", "template"}, template("myapp-mymodule/helloworld"), "Hello world", 20).dependent=false
 </pre>
 
-Now type '''/cgi-bin/luci/my/new/template''' ('''[http://localhost:8080/luci/my/new/template]''' if you are using the development environment) in your browser.
+Now type '''/cgi-bin/luci/my/new/template''' ('''[http://192.168.1.1/luci/my/new/template]''' on your OpenWrt system) in your browser.
 
-You may notice those fancy <% %>-Tags, these are [[Documentation/Templates|template markups]] used by the LuCI template processor.
+You may notice those fancy <% %>-Tags, these are [[Templates|template markups]] used by the LuCI template processor.
 It is always good to include header and footer at the beginning and end of a template as those create the default design and menu.
 
 === CBI models ===
@@ -126,7 +122,7 @@ p.default = "static"
 
 s:option(Value, "ifname", "interface", "the physical interface to be used") -- This will give a simple textbox
 
-s:option(Value, "ipaddr", translate("ip", "IP Address")) -- Ja, das ist eine i18n-Funktion ;-)
+s:option(Value, "ipaddr", translate("IP Address")) -- Ja, das ist eine i18n-Funktion ;-)
 
 s:option(Value, "netmask", "Netmask"):depends("proto", "static") -- You may remember this "depends" function from above
 
@@ -152,4 +148,4 @@ and of course don't forget to add something like this to your module's index-Fun
 entry({"admin", "network", "interfaces"}, cbi("myapp-mymodule/netifaces"), "Network interfaces", 30).dependent=false
 </pre>
 
-There are many more features, see [[Documentation/CBI the CBI reference]] and the modules shipped with LuCI.
+There are many more features, see [[CBI|the CBI reference]] and the modules shipped with LuCI.
