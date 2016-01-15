@@ -7,9 +7,6 @@ In LuCI every template is an object with an own scope. It can therefore be insta
 
 By adding a '''-''' right after the opening '''<%''' every whitespace before the markup will be stripped. Adding a '''-''' right before the closing '''%>''' will equivalently strip every whitespace behind the markup.
 
-<<BR>>
-
-
 == Builtin functions and markups ==
 === Including Lua code ===
 '''Markup:'''
@@ -61,8 +58,20 @@ By adding a '''-''' right after the opening '''<%''' every whitespace before the
 </pre>
 
 == Builtin constants ==
-||'''Name'''||'''Value'''||
-||REQUEST_URI||The current URL (without server part)||
-||controller||Path to the Luci main dispatcher||
-||resource||Path to the resource directory||
-||media||Path to the active theme directory||
+{|
+|+
+|'''Name'''
+|'''Value'''
+|-
+|REQUEST_URI
+|The current URL (without server part)
+|-
+|controller
+|Path to the Luci main dispatcher
+|-
+|resource
+|Path to the resource directory
+|-
+|media
+|Path to the active theme directory
+|}
