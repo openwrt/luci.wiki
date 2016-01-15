@@ -11,24 +11,24 @@ This Reference covers '''the basics''' of the CBI system.
 
 == class Map (''config'', ''title'', ''description'') ==
 This is the root object of the model.
- * '''config''': configuration name to be mapped, see uci documentation and the files in /etc/config
- * '''title''': title shown in the UI
- * '''description''': description shown in the UI
+* '''config''': configuration name to be mapped, see uci documentation and the files in /etc/config
+* '''title''': title shown in the UI
+* '''description''': description shown in the UI
 
 === :section (''sectionclass'', ...) ===
 Creates a new section
- * '''sectionclass''': a class object of the section
- * ''additional parameters passed to the constructor of the section class''
+* '''sectionclass''': a class object of the section
+* ''additional parameters passed to the constructor of the section class''
 
 ----
 
 == class NamedSection (''name'', ''type'', ''title'', ''description'') ==
 An object describing an UCI section selected by the name.
 Use [[#A.3Asection.28.27.27sectionclass.27.27.2C....29|Map:section(NamedSection, ''name'', ''type'', ''title'', ''description'')]] to instantiate.
- * '''name''': section name
- * '''type''': section type
- * '''title''': The title shown in the UI
- * '''description''': description shown in the UI
+* '''name''': section name
+* '''type''': section type
+* '''title''': The title shown in the UI
+* '''description''': description shown in the UI
 
 === .addremove = false ===
 Allows the user to remove and recreate the configuration section
@@ -42,17 +42,17 @@ Parse optional options
 
 === :option (''optionclass'', ...) ===
 Creates a new option
- * '''optionclass''': a class object of the section
- * ''additional parameters passed to the constructor of the option class''
+* '''optionclass''': a class object of the section
+* ''additional parameters passed to the constructor of the option class''
 
 ----
 
 == class TypedSection (''type'', ''title'', ''description'') ==
 An object describing a group of UCI sections selected by their type.
 Use [[#A.3Asection.28.27.27sectionclass.27.27.2C....29|Map:section(TypedSection, ''type'', ''title'', ''description'')]] to instantiate.
- * '''type''': section type
- * '''title''': The title shown in the UI
- * '''description''': description shown in the UI
+* '''type''': section type
+* '''title''': The title shown in the UI
+* '''description''': description shown in the UI
 
 === .addremove = false ===
 Allows the user to remove and recreate the configuration section
@@ -85,9 +85,9 @@ Creates a new option
 == class Value (''option'', ''title'', ''description'') ==
 An object describing an option in a section of a UCI File. Creates a standard text field in the formular.
 Use [[#A.3Aoption.28.27.27optionclass.27.27.2C....29|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[#A.3Aoption.28.27.27optionclass.27.27.2C....29-1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
- * '''option''': section name
- * '''title''': The title shown in the UI
- * '''description''': description shown in the UI
+* '''option''': section name
+* '''title''': The title shown in the UI
+* '''description''': description shown in the UI
 
 === .default = nil ===
 The default value
@@ -117,9 +117,9 @@ If you call this function several times the dependencies will be linked with '''
 == class ListValue (''option'', ''title'', ''description'') ==
 An object describing an option in a section of a UCI File. Creates a list box in the formular.
 Use [[#A.3Aoption.28.27.27optionclass.27.27.2C....29|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[#A.3Aoption.28.27.27optionclass.27.27.2C....29-1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
- * '''option''': section name
- * '''title''': The title shown in the UI
- * '''description''': description shown in the UI
+* '''option''': section name
+* '''title''': The title shown in the UI
+* '''description''': description shown in the UI
 
 
 === .default = nil ===
@@ -150,9 +150,9 @@ Adds an entry to the selection list
 == class Flag (''option'', ''title'', ''description'') ==
 An object describing an option with two possible values in a section of a UCI File. Creates a checkbox field in the formular.
 Use [[#A.3Aoption.28.27.27optionclass.27.27.2C....29|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[#A.3Aoption.28.27.27optionclass.27.27.2C....29-1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
- * '''option''': section name
- * '''title''': The title shown in the UI
- * '''description''': description shown in the UI
+* '''option''': section name
+* '''title''': The title shown in the UI
+* '''description''': description shown in the UI
 
 === .default = nil ===
 The default value
@@ -182,9 +182,9 @@ If you call this function several times the dependencies will be linked with '''
 == class MultiValue (''option'', ''title'', ''description'') ==
 An object describing an option in a section of a UCI File. Creates several checkboxed as form fields.
 Use [[#A.3Aoption.28.27.27optionclass.27.27.2C....29|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[#A.3Aoption.28.27.27optionclass.27.27.2C....29-1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
- * '''option''': section name
- * '''title''': The title shown in the UI
- * '''description''': description shown in the UI
+* '''option''': section name
+* '''title''': The title shown in the UI
+* '''description''': description shown in the UI
 
 
 === .default = nil ===
@@ -218,9 +218,9 @@ Adds an entry to the checkbox list
 == class DummyValue (''option'', ''title'', ''description'') ==
 An object describing an option in a section of a UCI File. Creates a readonly field in the form.
 Use [[#A.3Aoption.28.27.27optionclass.27.27.2C....29|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[#A.3Aoption.28.27.27optionclass.27.27.2C....29-1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
- * '''option''': section name
- * '''title''': The title shown in the UI
- * '''description''': description shown in the UI
+* '''option''': section name
+* '''title''': The title shown in the UI
+* '''description''': description shown in the UI
 
 
 

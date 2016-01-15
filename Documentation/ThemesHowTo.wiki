@@ -15,15 +15,15 @@ include ../../build/module.mk
 }}}
 
 Create the following directory structure inside your theme directory.
- * ipkg
- * htdocs
+* ipkg
+* htdocs
   * luci-static
    * ''mytheme''
- * luasrc
+* luasrc
   * view
    * themes
     * ''mytheme''
- * root
+* root
   * etc
    * uci-defaults
 

@@ -6,8 +6,8 @@ The only requirement is you run a Unix based operating system.
 
 == Required Software ==
 Make sure you have the following software installed on your host machine:
- * GCC, Make (''build-essential'')
- * Lua 5.1.x + development headers (''lua5.1'', ''liblua5.1-0-dev'')
+* GCC, Make (''build-essential'')
+* Lua 5.1.x + development headers (''lua5.1'', ''liblua5.1-0-dev'')
 
 == Getting the source code ==
 Use any of the sources from our [wiki:Download Download Section] to get the LuCI sourcecode.

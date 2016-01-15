@@ -20,17 +20,17 @@ To register a function in the dispatching tree, you can use the '''entry'''-func
 entry(path, target, title=nil, order=nil)
 }}}
 
- * '''path''' is a table that describes the position in the dispatching tree: For example a path of {"foo", "bar", "baz"} would insert your node in foo.bar.baz.
- * '''target''' describes the action that will be taken when a user requests the node. There are several predefined ones of which the 3 most important (call, template, cbi) are described later on on this page
- * '''title''' defines the title that will be visible to the user in the menu (optional)
- * '''order''' is a number with which nodes on the same level will be sorted in the menu (optional)
+* '''path''' is a table that describes the position in the dispatching tree: For example a path of {"foo", "bar", "baz"} would insert your node in foo.bar.baz.
+* '''target''' describes the action that will be taken when a user requests the node. There are several predefined ones of which the 3 most important (call, template, cbi) are described later on on this page
+* '''title''' defines the title that will be visible to the user in the menu (optional)
+* '''order''' is a number with which nodes on the same level will be sorted in the menu (optional)
 
 You can assign more attributes by manipulating the node table returned by the entry-function. A few example attributes:
 
- * '''i18n''' defines which translation file should be automatically loaded when the page gets requested
- * '''dependent''' protects plugins to be called out of their context if a parent node is missing
- * '''leaf''' stops parsing the request at this node and goes no further in the dispatching tree
- * '''sysauth''' requires the user to authenticate with a given system user account
+* '''i18n''' defines which translation file should be automatically loaded when the page gets requested
+* '''dependent''' protects plugins to be called out of their context if a parent node is missing
+* '''leaf''' stops parsing the request at this node and goes no further in the dispatching tree
+* '''sysauth''' requires the user to authenticate with a given system user account
 
 
 == It's all about names (Naming and the module file) ==

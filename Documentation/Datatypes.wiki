@@ -6,19 +6,19 @@ Datatypes are functions to dynamically validate the user input on the client sid
 
 A datatype is defined as a
 
- * Standard validation:
+* Standard validation:
 {{{
 #!lua
 cbi_element.datatype = "type"
 }}}
 
- * Validation with arguments:
+* Validation with arguments:
 {{{
 #!lua
 cbi_element.datatype = "type(123, 'arg2')"
 }}}
 
- * Combination of a meta type and mixed types and strings:
+* Combination of a meta type and mixed types and strings:
 {{{
 #!lua
 cbi_element.datatype = [[ metatype(type(123, "arg2"), type, "string", 456) ]]
@@ -33,7 +33,7 @@ Example usage:
 #!lua
 cbi_element.datatype = [[ and(max(2048), uinteger) ]]
 }}}
- * Would allow using integers from 0 to 2048, no decimals.
+* Would allow using integers from 0 to 2048, no decimals.
 
 === or ===
 Makes it possible to use different datatypes in the same field.
@@ -43,7 +43,7 @@ Example usage:
 #!lua
 cbi_element.datatype = [[ or(min(30), -1, "infinity") ]]
 }}}
- * Would allow using -1, a positive ''number'' except from 0 to 29 and allow the term ''infinity'' to be used.
+* Would allow using -1, a positive ''number'' except from 0 to 29 and allow the term ''infinity'' to be used.
 
 === neg ===
 Allow using an exclamation mark in front of the value.

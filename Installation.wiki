@@ -8,15 +8,15 @@
  1. You will find all components in the "LuCI" menu
 
 == !OpenWrt Package Repository (!OpenWrt Builds) ==
- * Add the a line like this to your /etc/opkg.conf to enable the openwrt package repository:
+* Add the a line like this to your /etc/opkg.conf to enable the openwrt package repository:
 {{{
 src luci http://downloads.openwrt.org/kamikaze/8.09.2/YOUR_ARCHITECTURE/packages
 }}}
- * Type opkg update
- * For LuCI Essentials: opkg install luci-light
- * For LuCI Administration: opkg install luci
- * Any modules at your choice: opkg install luci-app-*
- * For HTTPS support install the luci-ssl meta package
+* Type opkg update
+* For LuCI Essentials: opkg install luci-light
+* For LuCI Administration: opkg install luci
+* Any modules at your choice: opkg install luci-app-*
+* For HTTPS support install the luci-ssl meta package
 
 Since opkg-installed services are disabled by default,
 you have to manually enable the web server to launch it on boot:
