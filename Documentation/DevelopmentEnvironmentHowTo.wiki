@@ -10,7 +10,7 @@ Make sure you have the following software installed on your host machine:
 * Lua 5.1.x + development headers (''lua5.1'', ''liblua5.1-0-dev'')
 
 == Getting the source code ==
-Use any of the sources from our [wiki:Download Download Section] to get the LuCI sourcecode.
+Use any of the sources from our [[Download Download Section]] to get the LuCI sourcecode.
 
 == Running LuCI ==
 {{{
