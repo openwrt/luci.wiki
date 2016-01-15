@@ -58,25 +58,25 @@ In order to process a LMO file, an implementation would have to do the following
 
 === Read Index ===
 
- 1. Locate and open the archive file
- 2. Seek to end of file - 4 bytes (sizeof(uint32_t))
- 3. Read 32bit index offset and swap from network to native byte order
- 4. Seek to index offset, calculate index length: filesize - index offset - 4
- 5. Initialize a linked list for index table entries
- 6. Read each index entry until the index length is reached, read and byteswap 4 * uint32_t for each step
- 7. Seek to begin of file
+# Locate and open the archive file
+# Seek to end of file - 4 bytes (sizeof(uint32_t))
+# Read 32bit index offset and swap from network to native byte order
+# Seek to index offset, calculate index length: filesize - index offset - 4
+# Initialize a linked list for index table entries
+# Read each index entry until the index length is reached, read and byteswap 4 * uint32_t for each step
+# Seek to begin of file
 
 === Read Entry ===
 
- 1. Calculate the unsigned 32bit hash of the entries key value (see "Hash Function" section below)
- 2. Obtain the archive index
- 3. Iterate through the linked index list, perform the following steps for each entry:
-  1. Compare the entry hash value with the calculated hash from step 1
-  2. If the hash values are equal proceed with step 4
-  3. Select the next entry and repeat from step 3.1
- 4. Seek to the file offset specified in the selected entry
- 5. Read as much bytes as specified in the entry length into a buffer
- 6. Return the buffer value
+# Calculate the unsigned 32bit hash of the entries key value (see "Hash Function" section below)
+# Obtain the archive index
+# Iterate through the linked index list, perform the following steps for each entry:
+## Compare the entry hash value with the calculated hash from step 1
+## If the hash values are equal proceed with step 4
+## Select the next entry and repeat from step 3.1
+# Seek to the file offset specified in the selected entry
+# Read as much bytes as specified in the entry length into a buffer
+# Return the buffer value
 
 == Hash Function ==
 
@@ -140,7 +140,7 @@ uint32_t sfh_hash(const char * data, int len)
 == Reference Implementation ==
 
 A reference implementation can be found here:
-http://luci.subsignal.org/trac/browser/luci/trunk/libs/lmo/src
+https://github.com/openwrt/luci/blob/master/modules/luci-base/src/template_lmo.c
 
-The lmo_po2lmo.c executable implements a *.po to *.lmo conversation utility and lmo_lookup.c is a simple *.lmo test utility.
-Lua bindings for lmo are defined in lmo_lualib.c and associated headers.
+The ''po2lmo.c'' executable implements a *.po to *.lmo conversation utility.
+Lua bindings for lmo are defined in ''template_lualib.c'' and associated headers.
