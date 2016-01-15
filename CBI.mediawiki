@@ -77,8 +77,8 @@ The filter function will be called for every section that should be parsed and r
 
 === :option (''optionclass'', ...) ===
 Creates a new option
- ''optionclass'': a class object of the section
- additional parameters passed to the constructor of the option class
+* '''optionclass''': a class object of the section
+* ''additional parameters passed to the constructor of the option class''
 
 ----
 
