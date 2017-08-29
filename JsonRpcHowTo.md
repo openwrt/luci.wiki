@@ -73,15 +73,15 @@ The Filesystem library ```/rpc/fs``` offers functionality to interact with the f
 The System library ```/rpc/sys``` offers functionality to interact with the operating system on the host machine.
 
 **Exported Functions:**
-* [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.html Complete luci.sys library]
-* [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.group.html Complete luci.sys.group library] with prefix '''group.'''
-* [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.net.html Complete luci.sys.net library] with prefix '''net.'''
-* [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.process.html Complete luci.sys.process library] with prefix '''process.'''
-* [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.user.html Complete luci.sys.user library] with prefix '''user.'''
-* [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.wifi.html Complete luci.sys.wifi library] with prefix '''wifi.'''
+* [Complete luci.sys library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.html)
+* [Complete luci.sys.group library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.group.html) with prefix ```group```.
+* [Complete luci.sys.net library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.net.html) with prefix ```net```.
+* [Complete luci.sys.process library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.process.html) with prefix ```process```.
+* [Complete luci.sys.user library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.user.html) with prefix ```user```.
+* [Complete luci.sys.wifi library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.wifi.html) with prefix ```wifi```.
 
 ### ipkg
 The IPKG library ```/rpc/ipkg``` offers functionality to interact with the package manager (IPKG or OPKG) on the host machine.
 
 **Exported Functions:**
-* [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.ipkg.html Complete luci.model.ipkg library]
+* [Complete luci.model.ipkg library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.ipkg.html)
