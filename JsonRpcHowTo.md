@@ -24,10 +24,10 @@ curl http://<hostname>/cgi-bin/luci/rpc/auth --data '
 {
   "id": 1,
   "method": "login",
-  "params": {
-    "username": "someuser",
-    "password": "somesecret"
-  }
+  "params": [
+    "youruser",
+    "somepassword"
+  ]
 }'
 ```
 
