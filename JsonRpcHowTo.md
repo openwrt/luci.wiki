@@ -36,16 +36,16 @@ response:
 {"id":1,"result":"65e60c5a93b2f2c05e61681bf5e94b49","error":null}
 ```
 
-If you want to call any exported library which requires an authentication token you have to '''append it as an URL parameter ''auth''''' to the RPC-Server URL. So instead of calling '''/cgi-bin/luci/rpc/''LIBRARY''''' you have to call '''/cgi-bin/luci/rpc/''LIBRARY''?auth=''TOKEN'''''.
+If you want to call any exported library which requires an authentication token you have to append it as an URL parameter auth to the RPC-Server URL. For example, instead of calling ```/cgi-bin/luci/rpc/LIBRARY```, you should  call ```/cgi-bin/luci/rpc/LIBRARY?auth=TOKEN```.
 
 If your JSON-RPC client is Cookie-aware (like most browsers are) you will receive the authentication token also with a session cookie and probably don't have to append it to the RPC-Server URL.
 
 
 ## Exported Libraries
 ### uci
-The UCI-Library '''/rpc/uci''' offers functionality to interact with the Universal Configuration Interface.
+The UCI-Library ```/rpc/uci``` offers functionality to interact with the Universal Configuration Interface.
 
-'''Exported Functions:'''
+**Exported Functions:**
 * [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.uci.html#Cursor.add (string) add(config, type)]
 * [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.uci.html#Cursor.apply (integer) apply(config)]
 * [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.uci.html#Cursor.changes (object) changes([config])]
@@ -62,18 +62,17 @@ The UCI-Library '''/rpc/uci''' offers functionality to interact with the Univers
 * [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.uci.html#Cursor.tset (boolean) tset(config, section, values)]
 
 ### fs
-The Filesystem library '''/rpc/fs''' offers functionality to interact with the filesystem on the host machine.
+The Filesystem library ```/rpc/fs``` offers functionality to interact with the filesystem on the host machine.
 
-'''Exported Functions:'''
-
+**Exported Functions:**
 * [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.fs.html Complete luci.fs library]
 
-'''Note:''' All functions are exported as they are except for ''readfile'' which encodes its return value in base64 and ''writefile'' which only accepts base64 encoded data as second argument. Note that both functions will only be available when the ''luasocket'' packet is installed on the hostsystem.
+**Note:** All functions are exported as they are except for ```readfile``` which encodes its return value in base64 and ```writefile``` which only accepts base64 encoded data as second argument. Note that both functions will only be available when the ```luasocket``` packet is installed on the hostsystem.
 
 ### sys
-The System library '''/rpc/sys''' offers functionality to interact with the operating system on the host machine.
+The System library ```/rpc/sys``` offers functionality to interact with the operating system on the host machine.
 
-'''Exported Functions:'''
+**Exported Functions:**
 * [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.html Complete luci.sys library]
 * [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.group.html Complete luci.sys.group library] with prefix '''group.'''
 * [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.net.html Complete luci.sys.net library] with prefix '''net.'''
@@ -82,7 +81,7 @@ The System library '''/rpc/sys''' offers functionality to interact with the oper
 * [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.wifi.html Complete luci.sys.wifi library] with prefix '''wifi.'''
 
 ### ipkg
-The IPKG library '''/rpc/ipkg''' offers functionality to interact with the package manager (IPKG or OPKG) on the host machine.
+The IPKG library ```/rpc/ipkg``` offers functionality to interact with the package manager (IPKG or OPKG) on the host machine.
 
-'''Exported Functions:'''
+**Exported Functions:**
 * [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.ipkg.html Complete luci.model.ipkg library]
