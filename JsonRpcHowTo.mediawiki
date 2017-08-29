@@ -15,7 +15,21 @@ Assuming your LuCI-Installation can be reached through '''/cgi-bin/luci''' any e
 
 
 == Authentication ==
-Most exported libraries will require a valid authentication to be called with. If you get an '''HTTP 403 Forbidden''' status code you are probably missing a valid authentication token. To get such a token you have to call the function '''login''' of the RPC-Library '''auth'''. Following our example from above this login function would be provided at '''/cgi-bin/luci/rpc/auth'''. The function accepts 2 parameters: username and password (of a valid user account on the host system) and returns an authentication token.
+Most exported libraries will require a valid authentication to be called with. If you get an '''HTTP 403 Forbidden''' status code you are probably missing a valid authentication token. To get such a token you have to call the '''login''' method of the RPC-Library '''auth'''. Following our example from above this login function would be provided at '''/cgi-bin/luci/rpc/auth'''. The function accepts 2 parameters: username and password (of a valid user account on the host system) and returns an authentication token.
+
+Example:
+curl http://<hostname>/cgi-bin/luci/rpc/auth --data '
+{
+  "id": 1,
+  "method": "login",
+  "params": {
+    "username": "someuser",
+    "password": "somesecret"
+  }
+}'
+
+response:
+{"id":1,"result":"65e60c5a93b2f2c05e61681bf5e94b49","error":null}
 
 If you want to call any exported library which requires an authentication token you have to '''append it as an URL parameter ''auth''''' to the RPC-Server URL. So instead of calling '''/cgi-bin/luci/rpc/''LIBRARY''''' you have to call '''/cgi-bin/luci/rpc/''LIBRARY''?auth=''TOKEN'''''.
 
