@@ -4,6 +4,12 @@ This Howto shows how to use it and provides information about available function
 
 
 == Basics ==
+To enable the API, install the following package and restart <code>uhttpd</code>:
+<source lang="bash">
+opkg install luci-mod-rpc
+/etc/init.d/uhttpd restart
+</source>
+
 LuCI comes with an efficient JSON De-/Encoder together with a JSON-RPC-Server which implements the '''JSON-RPC 1.0''' and 2.0 (partly) specifications. The LuCI JSON-RPC server offers several independent APIs. Therefore you have to use '''different URLs for every exported library'''.
 Assuming your LuCI-Installation can be reached through '''/cgi-bin/luci''' any exported library can be reached via '''/cgi-bin/luci/rpc/''LIBRARY'''''.
 
