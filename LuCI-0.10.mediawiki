@@ -13,7 +13,7 @@ ease the maintenance of language files.
 
 Code that uses ''translate()'' or ''i18n()'' must be changed as follows:
 
-<pre>
+```
 -- old style:
 translate("some_text", "Some Text")
 translatef("some_format_text", "Some formatted Text: %d", 123)
@@ -21,34 +21,34 @@ translatef("some_format_text", "Some formatted Text: %d", 123)
 -- new style:
 translate("Some Text")
 translatef("Some formatted Text: %d", 123)
-</pre>
+```
 
 Likewise for templates:
 
-<pre>
-<<nowiki>!</nowiki>-- old style: -->
+```
+<!-- old style: -->
 <%:some_text Some Text%>
 
-<<nowiki>!</nowiki>-- new style: -->
+<!-- new style: -->
 <%:Some Text%>
-</pre>
+```
 
 If code must support both LuCI 0.9.x and 0.10.x versions, it is suggested to write the calls as follows:
-<pre>
+```
 translate("Some Text", "Some Text")
-</pre>
+```
 
 An alternative is wrapping translate() calls into a helper function:
-<pre>
+```
 function tr(key, alt)
     return translate(key) or translate(alt) or alt
 end
-</pre>
+```
 
 ... which is used as follows:
-<pre>
+```
 tr("some_key", "Some Text")
-</pre>
+```
 
 === Translation File Format ===
 
@@ -68,12 +68,12 @@ corresponding *.ipk packages, component Makefiles must include a "PO" variable s
 Given a module ''applications/example/'' which uses ''po/en/example.po'' and ''po/en/example-extra.po'',
 the ''applications/example/Makefile'' must be changed as follows:
 
-<pre>
+```
 PO = example example-extra
 
 include ../../build/config.mk
 include ../../build/module.mk
-</pre>
+```
 
 ==== Standalone components ====
 
@@ -81,12 +81,12 @@ Authors who externally package LuCI components must prepare required *.lmo archi
 To convert existing Lua based message catalogs to the *.po format, the build/i18n-lua2po.pl helper script can be used.
 In order to convert *.po files into *.lmo files, the standalone "po2lmo" utility must be compiled as follows:
 
-<pre>
+```
 $ svn co http://svn.luci.subsignal.org/luci/branches/luci-0.10/libs/lmo
 $ cd lmo/
 $ make
 $ ./src/po2lmo translations.po translations.lmo
-</pre>
+```
 
 Note that at the time of writing, the utility program needs Lua headers installed on the system in order to compile properly.
 
@@ -97,10 +97,10 @@ Note that at the time of writing, the utility program needs Lua headers installe
 The server side UVL validation has been dropped to reduce space requirements on the target.
 Instead it is possible to define datatypes for CBI widgets now:
 
-<pre>
+```
 opt = section:option(Value, "optname", "Title Text")
 opt.datatype = "ip4addr"
-</pre>
+```
 
 User provided data is validated once on the frontend via JavaScript and on the server side prior to saving it.
 A list of possible datatypes can be found in the [http://luci.subsignal.org/trac/browser/luci/branches/luci-0.10/libs/web/luasrc/cbi/datatypes.lua#L26 luci.cbi.datatypes] class.
@@ -109,7 +109,7 @@ A list of possible datatypes can be found in the [http://luci.subsignal.org/trac
 
 Server-sided validator function can now return custom error messages to provide better feedback on invalid input.
 
-<pre>
+```
 opt = section:option(Value, "optname", "Title Text")
 
 function opt.validate(self, value, section)
@@ -119,14 +119,14 @@ function opt.validate(self, value, section)
         return nil, "The value is invalid because ..."
     end
 end
-</pre>
+```
 
 === Tabs ===
 
 It is now possible to break up CBI sections into multiple tabs to better organize longer forms.
 The TypedSection and NamedSection classes gained two new functions to define tabs, ''tab()'' and ''taboption()''.
 
-<pre>
+```
 sct = map:section(TypedSection, "name", "type", "Title Text")
 
 sct:tab("general", "General Tab Title", "General Tab Description")
@@ -134,7 +134,7 @@ sct:tab("advanced", "Advanced Tab Title", "Advanced Tab Description")
 
 opt = sct:taboption("general", Value, "optname", "Title Text")
 ...
-</pre>
+```
 
 The ''tab()'' function is declares a new tab and takes up to three arguments:
 * Internal name of the tab, must be unique within the section
@@ -157,13 +157,13 @@ doing so results in undefined behaviour.
 The CBI gained support for ''hooks'' which can be used to trigger additional actions during the
 life-cycle of a map:
 
-<pre>
+```
 map = Map("config", "Title Text")
 
 function map.on_commit(self)
     -- do something if the UCI configuration got committed
 end
-</pre>
+```
 
 The following hooks are defined:
 {|
@@ -196,13 +196,13 @@ The following hooks are defined:
 
 TypedSection instances which use the "cbi/tblsection" template may now use a new attribute ''sortable'' to allow the user to reorder table rows.
 
-<pre>
+```
 sct = map:section(TypedSection, "name", "type", "Title Text")
 sct.template = "cbi/tblsection"
 sct.sortable = true
 
 ...
-</pre>
+```
 
 == JavaScript ==
 
@@ -211,4 +211,6 @@ Each theme must include this file in the <head> area of the document for forms t
 
 It should be included like this:
 
-<tt><nowiki><script type="text/javascript" src="<%=resource%>/xhr.js"></script></nowiki></tt>
+```
+<script type="text/javascript" src="<%=resource%>/xhr.js"></script>
+```
