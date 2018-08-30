@@ -116,7 +116,7 @@ If you call this function several times the dependencies will be linked with '''
 
 == class ListValue (''option'', ''title'', ''description'') ==
 An object describing an option in a section of a UCI File. Creates a list box in the formular.
-Use [[CBI#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[CBI#option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
+Use [[CBI#option-optionclass-|NamedSection:option(ListValue, ''option'', ''title'', ''description'')]] or [[CBI#option-optionclass--1|TypedSection:option(ListValue, ''option'', ''title'', ''description'')]] to instantiate.
 * '''option''': section name
 * '''title''': The title shown in the UI
 * '''description''': description shown in the UI
@@ -135,7 +135,7 @@ Removes this option from the configuration file when the user enters an empty va
 The size of the form field
 
 === .widget = "select" ===
-selects the form widget to be used
+Selects the form widget to be used: "select" or "radio"
 
 
 === :depends (''key'', ''value'') ===
