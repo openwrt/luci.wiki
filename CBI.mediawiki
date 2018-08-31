@@ -149,7 +149,7 @@ Adds an entry to the selection list
 
 == class Flag (''option'', ''title'', ''description'') ==
 An object describing an option with two possible values in a section of a UCI File. Creates a checkbox field in the formular.
-Use [[CBI#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[CBI#option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
+Use [[CBI#option-optionclass-|NamedSection:option(Flag, ''option'', ''title'', ''description'')]] or [[CBI#option-optionclass--1|TypedSection:option(Flag, ''option'', ''title'', ''description'')]] to instantiate.
 * '''option''': section name
 * '''title''': The title shown in the UI
 * '''description''': description shown in the UI
@@ -158,10 +158,10 @@ Use [[CBI#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', 
 The default value
 
 === .disabled = 0 ===
-the value that shoudl be set if the checkbox is unchecked
+The value that should be set if the checkbox is unchecked
 
 === .enabled = 1 ===
-the value that should be set if the checkbox is checked
+The value that should be set if the checkbox is checked
 
 === .optional = false ===
 Marks this option as optional, implies .rmempty = true
@@ -181,7 +181,7 @@ If you call this function several times the dependencies will be linked with '''
 
 == class MultiValue (''option'', ''title'', ''description'') ==
 An object describing an option in a section of a UCI File. Creates several checkboxed as form fields.
-Use [[CBI#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[CBI#option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
+Use [[CBI#option-optionclass-|NamedSection:option(MultiValue, ''option'', ''title'', ''description'')]] or [[CBI#option-optionclass--1|TypedSection:option(MultiValue, ''option'', ''title'', ''description'')]] to instantiate.
 * '''option''': section name
 * '''title''': The title shown in the UI
 * '''description''': description shown in the UI
@@ -203,7 +203,7 @@ Removes this option from the configuration file when the user enters an empty va
 The size of the form field
 
 === .widget = "checkbox" ===
-selects the form widget to be used
+Selects the form widget to be used: "checkbox" or "select"
 
 
 === :depends (''key'', ''value'') ===
@@ -217,7 +217,7 @@ Adds an entry to the checkbox list
 
 == class DummyValue (''option'', ''title'', ''description'') ==
 An object describing an option in a section of a UCI File. Creates a readonly field in the form.
-Use [[CBI#option-optionclass-|NamedSection:option(Value, ''option'', ''title'', ''description'')]] or [[CBI#option-optionclass--1|TypedSection:option(Value, ''option'', ''title'', ''description'')]] to instantiate.
+Use [[CBI#option-optionclass-|NamedSection:option(DummyValue, ''option'', ''title'', ''description'')]] or [[CBI#option-optionclass--1|TypedSection:option(DummyValue, ''option'', ''title'', ''description'')]] to instantiate.
 * '''option''': section name
 * '''title''': The title shown in the UI
 * '''description''': description shown in the UI
