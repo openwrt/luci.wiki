@@ -96,7 +96,7 @@ entry({"my", "new", "template"}, template("myapp-mymodule/helloworld"), "Hello w
 
 Now type '''/cgi-bin/luci/my/new/template''' ('''[http://192.168.1.1/luci/my/new/template]''' on your OpenWrt system) in your browser.
 
-You may notice those fancy <% %>-Tags, these are [[Templates|template markups]] used by the LuCI template processor.
+You may notice those fancy &lt;% %&gt;-Tags, these are [[Templates|template markups]] used by the LuCI template processor.
 It is always good to include header and footer at the beginning and end of a template as those create the default design and menu.
 
 === CBI models ===
