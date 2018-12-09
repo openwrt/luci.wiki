@@ -1,40 +1,42 @@
-= HowTo: Write Modules =
+# HowTo: Write Modules
 
-'''Note:''' If you plan to integrate your module into LuCI, you should read the [[Modules|Module Reference]] before.
+**Note:** If you plan to integrate your module into LuCI, you should read the [wiki:Documentation/Modules Module Reference] before.
 
 This tutorial describes how to write your own modules for the LuCI WebUI.
-For this tutorial we refer to your LuCI installation directory as '''lucidir''' (/usr/lib/lua/luci if you are working with an installed version) and assume your LuCI installation is reachable through your webserver via '''/cgi-bin/luci'''.
+For this tutorial we refer to your LuCI installation directory as `lucidir` (`/usr/lib/lua/luci` if you are working with an installed version) and assume your LuCI installation is reachable through your webserver via `/cgi-bin/luci`.
 
-== Show me the way (The dispatching process) ==
+If you are working with the development environment replace `lucidir` with `/path/to/your/luci/checkout/applications/myapplication/luasrc` (this is a default empty module you can use for your experiments) and your LuCI installation can probably be reached via http://localhost:8080/luci/ after you ran `make runhttpd`.
+
+## Show me the way (The dispatching process)
 To write a module you need to understand the basics of the dispatching process in LuCI.
 LuCI uses a dispatching tree that will be built by executing the index-Function of every available controller.
-The CGI-environment variable '''PATH_INFO''' will be used as the path in this dispatching tree, e.g.: /cgi-bin/luci/foo/bar/baz
-will be resolved to foo.bar.baz
+The CGI-environment variable `PATH_INFO` will be used as the path in this dispatching tree, e.g.: `/cgi-bin/luci/foo/bar/baz`
+will be resolved to `foo.bar.baz`
 
-To register a function in the dispatching tree, you can use the '''entry'''-function of ''luci.dispatcher''. entry takes 4 arguments (2 are optional):
+To register a function in the dispatching tree, you can use the `entry`-function of `luci.dispatcher`. It takes 4 arguments (2 are optional):
 ```lua
 entry(path, target, title=nil, order=nil)
 ```
 
-* '''path''' is a table that describes the position in the dispatching tree: For example a path of {"foo", "bar", "baz"} would insert your node in foo.bar.baz.
-* '''target''' describes the action that will be taken when a user requests the node. There are several predefined ones of which the 3 most important (call, template, cbi) are described later on on this page
-* '''title''' defines the title that will be visible to the user in the menu (optional)
-* '''order''' is a number with which nodes on the same level will be sorted in the menu (optional)
+* `path` is a table that describes the position in the dispatching tree: For example a path of `{"foo", "bar", "baz"}` would insert your node in `foo.bar.baz`.
+* `target` describes the action that will be taken when a user requests the node. There are several predefined ones of which the 3 most important (call, template, cbi) are described later on on this page
+* `title` defines the title that will be visible to the user in the menu (optional)
+* `order` is a number with which nodes on the same level will be sorted in the menu (optional)
 
 You can assign more attributes by manipulating the node table returned by the entry-function. A few example attributes:
 
-* '''i18n''' defines which translation file should be automatically loaded when the page gets requested
-* '''dependent''' protects plugins to be called out of their context if a parent node is missing
-* '''leaf''' stops parsing the request at this node and goes no further in the dispatching tree
-* '''sysauth''' requires the user to authenticate with a given system user account
+* `i18n` defines which translation file should be automatically loaded when the page gets requested
+* `dependent` protects plugins to be called out of their context if a parent node is missing
+* *leaf* stops parsing the request at this node and goes no further in the dispatching tree
+* *sysauth* requires the user to authenticate with a given system user account
 
 
-== It's all about names (Naming and the module file) ==
+# It's all about names (Naming and the module file)
 Now that you know the basics about dispatching, we can start writing modules. But before you have to choose the category and name of your new digital child.
 
 We assume you want to create a new application "myapp" with a module "mymodule".
 
-So you have to create a new subdirectory '''''lucidir''/controller/myapp''' with a file '''mymodule.lua''' with the following content:
+So you have to create a new subdirectory `lucidir/controller/myapp` with a file `mymodule.lua` with the following content:
 ```lua
 module("luci.controller.myapp.mymodule", package.seeall)
 
@@ -48,15 +50,14 @@ The index-Function will be used to register actions in the dispatching tree.
 
 
 
-== Teaching your new child (Actions) ==
+## Teaching your new child (Actions)
 So it is there and has a name but it has no actions.
 
 We assume you want to reuse your module myapp.mymodule that you begun in the last step.
 
 
-=== Actions ===
-Reopen '''''lucidir''/controller/myapp/mymodule.lua''' and just add a function to it so that its content looks like this example:
-
+### Actions
+Reopen `lucidir/controller/myapp/mymodule.lua` and just add a function to it so that its content looks like this example:
 ```lua
 module("luci.controller.myapp.mymodule", package.seeall)
 
@@ -71,16 +72,16 @@ function action_tryme()
 end
 ```
 
-And now type '''/cgi-bin/luci/click/here/now''' ('''[http://192.168.1.1/luci/click/here/now]''' on your OpenWrt system) in your browser.
+And now type `/cgi-bin/luci/click/here/now` (`http://localhost:8080/luci/click/here/now` if you are using the development environment) in your browser.
 
 You see these action functions simple have to be added to a dispatching entry.
 
-As you might or might not know: CGI specification requires you to send a Content-Type header before you can send your content. You will find several shortcuts (like the one used above) as well as redirecting functions in the module '''luci.http'''
+As you might or might not know: CGI specification requires you to send a `Content-Type` header before you can send your content. You will find several shortcuts (like the one used above) as well as redirecting functions in the module `luci.http`
 
-=== Views ===
+### Views
 If you only want to show the user a text or some interesting familiy photos it may be enough to use a HTML-template. These templates can also include some Lua code but be aware that writing whole office suites by only using these templates might be called "dirty" by other developers.
 
-Now let's create a little template '''''lucidir''/view/myapp-mymodule/helloworld.htm''' with the content:
+Now let's create a little template `lucidir/view/myapp-mymodule/helloworld.htm` with the content:
 
 ```html
 <%+header%>
@@ -94,15 +95,15 @@ and add the following line to the index-Function of your module file.
 entry({"my", "new", "template"}, template("myapp-mymodule/helloworld"), "Hello world", 20).dependent=false
 ```
 
-Now type '''/cgi-bin/luci/my/new/template''' ('''[http://192.168.1.1/luci/my/new/template]''' on your OpenWrt system) in your browser.
+Now type `/cgi-bin/luci/my/new/template` (`http://localhost:8080/luci/my/new/template` if you are using the development environment) in your browser.
 
-You may notice those fancy &lt;% %&gt;-Tags, these are [[Templates|template markups]] used by the LuCI template processor.
+You may notice those fancy `<% %>`-Tags, these are [wiki:Documentation/Templates|template markups] used by the LuCI template processor.
 It is always good to include header and footer at the beginning and end of a template as those create the default design and menu.
 
-=== CBI models ===
+### CBI models
 The CBI is one of the uber coolest features of LuCI. It creates a formular based user interface and saves its contents to a specific UCI config file. You only have to describe the structure of the configuration file in a CBI model file and Luci does the rest of the work. This includes generating, parsing and validating a XHTML form and reading and writing the UCI file.
 
-So let's be serious at least for this paragraph and create a real pratical example '''''lucidir''/model/cbi/myapp-mymodule/netifaces.lua''' with the following contents:
+So let's be serious at least for this paragraph and create a real pratical example `lucidir/model/cbi/myapp-mymodule/netifaces.lua` with the following contents:
 
 ```lua
 m = Map("network", "Network") -- We want to edit the uci config file /etc/config/network
@@ -122,7 +123,7 @@ p.default = "static"
 
 s:option(Value, "ifname", "interface", "the physical interface to be used") -- This will give a simple textbox
 
-s:option(Value, "ipaddr", translate("IP Address")) -- Ja, das ist eine i18n-Funktion ;-)
+s:option(Value, "ipaddr", translate("ip", "IP Address")) -- Yes, this is an i18n function ;-)
 
 s:option(Value, "netmask", "Netmask"):depends("proto", "static") -- You may remember this "depends" function from above
 
@@ -148,4 +149,4 @@ and of course don't forget to add something like this to your module's index-Fun
 entry({"admin", "network", "interfaces"}, cbi("myapp-mymodule/netifaces"), "Network interfaces", 30).dependent=false
 ```
 
-There are many more features, see [[CBI|the CBI reference]] and the modules shipped with LuCI.
+There are many more features, see [wiki:Documentation/CBI the CBI reference] and the modules shipped with LuCI.
