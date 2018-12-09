@@ -137,7 +137,7 @@ Adds an entry to the selection list
 The default value
 
 #### property .optional = false
-Marks this option as optional, implies .rmempty = true
+Marks this option as optional, implies `.rmempty = true`
 
 #### property .rmempty = true
 Removes this option from the configuration file when the user enters an empty value
@@ -203,7 +203,7 @@ The string which will be used to delimit the values inside stored option
 The default value
 
 #### property .optional = false
-Marks this option as optional, implies .rmempty = true
+Marks this option as optional, implies `.rmempty = true`
 
 #### property .rmempty = true
 Removes this option from the configuration file when the user enters an empty value
