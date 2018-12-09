@@ -16,24 +16,20 @@ The contents of a module directory are as follows:
 ### Makefile
 This is the module's makefile. If the module just contains Lua sourcecode or resources then the following Makefile should suffice.
 ```Makefile
-include ../../build/config.mk
-include ../../build/module.mk
-```
+include $(TOPDIR)/rules.mk
 
-If you have C(++) code in your module your Makefile should at least contain the following things.
-```Makefile
-include ../../build/config.mk
-include ../../build/gccconfig.mk
-include ../../build/module.mk
+LUCI_TITLE:=Title of my example applications
+LUCI_DEPENDS:=+some-package +libsome-library +luci-app-anotherthing
 
-compile:
-    # Commands to compile and link your C-code
-    # and to install them under the dist/ hierarchy
+include ../../luci.mk
 
-clean: luaclean
-    # Commands to clean your compiled objects
+# call BuildPackage - OpenWrt buildroot signature
 ```
  
+If you have C(++) code in your module you should include a `src/` subdirectory containing another Makefile supporting a `clean`, a `compile` and an `install` target. The `install` target should deploy its files relative to the predefined `$(DESTDIR)` variable, e.g.
+```
+mkdir -p $(DESTDIR)/usr/bin; cp myexecutable $(DESTDIR)/usr/bin/myexecutable
+```
 
 ### src
 The `src` directory is reserved for C sourcecode.
@@ -91,4 +87,3 @@ A build package call:
 ```Makefile
 $(eval $(call BuildPackage,luci-app-YOURMODULE))
 ```
-
