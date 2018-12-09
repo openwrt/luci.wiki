@@ -1,6 +1,6 @@
 # HowTo: Write Modules
 
-**Note:** If you plan to integrate your module into LuCI, you should read the [wiki:Documentation/Modules Module Reference] before.
+**Note:** If you plan to integrate your module into LuCI, you should read the [Module Reference](./Modules) before.
 
 This tutorial describes how to write your own modules for the LuCI WebUI.
 For this tutorial we refer to your LuCI installation directory as `lucidir` (`/usr/lib/lua/luci` if you are working with an installed version) and assume your LuCI installation is reachable through your webserver via `/cgi-bin/luci`.
@@ -34,7 +34,7 @@ You can assign more attributes by manipulating the node table returned by the en
 # It's all about names (Naming and the module file)
 Now that you know the basics about dispatching, we can start writing modules. But before you have to choose the category and name of your new digital child.
 
-We assume you want to create a new application "myapp" with a module "mymodule".
+We assume you want to create a new application `myapp` with a module `mymodule`.
 
 So you have to create a new subdirectory `lucidir/controller/myapp` with a file `mymodule.lua` with the following content:
 ```lua
@@ -97,7 +97,7 @@ entry({"my", "new", "template"}, template("myapp-mymodule/helloworld"), "Hello w
 
 Now type `/cgi-bin/luci/my/new/template` (`http://localhost:8080/luci/my/new/template` if you are using the development environment) in your browser.
 
-You may notice those fancy `<% %>`-Tags, these are [wiki:Documentation/Templates|template markups] used by the LuCI template processor.
+You may notice those fancy `<% %>`-Tags, these are [template markups](./Templates) used by the LuCI template processor.
 It is always good to include header and footer at the beginning and end of a template as those create the default design and menu.
 
 ### CBI models
@@ -149,4 +149,4 @@ and of course don't forget to add something like this to your module's index-Fun
 entry({"admin", "network", "interfaces"}, cbi("myapp-mymodule/netifaces"), "Network interfaces", 30).dependent=false
 ```
 
-There are many more features, see [wiki:Documentation/CBI the CBI reference] and the modules shipped with LuCI.
+There are many more features, see [the CBI reference](./CBI) and the modules shipped with LuCI.
