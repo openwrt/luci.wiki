@@ -1,4 +1,4 @@
-= Writing LuCI CBI models =
+# Writing LuCI CBI models
 
 CBI models are Lua files describing the structure of an UCI config file and the resulting HTML form to be evaluated by the CBI parser.<br />
 All CBI model files must return an object of type `luci.cbi.Map`.<br />
@@ -58,10 +58,6 @@ To instantiate use: `Map:section(TypedSection, "type", "title", "description")`
 Creates a new option
  `optionclass:` a class object of the section
  _additional parameters passed to the constructor of the option class_
-
-#### function :depends(key, value)
-Only select those sections where `key == value` <br />
-If you call this function several times the dependencies will be linked with **"or"**
 
 #### function .filter(self, section) -abstract-
 You can override this function to filter certain sections that will not be parsed.
@@ -170,7 +166,7 @@ the value that should be set if the checkbox is unchecked
 the value that should be set if the checkbox is checked
 
 #### property .optional = false
-Marks this option as optional, implies .rmempty = true
+Marks this option as optional, implies `.rmempty = true`
 
 #### property .rmempty = true
 Removes this option from the configuration file when the user enters an empty value
