@@ -17,18 +17,17 @@ include ../../luci.mk
 ```
 
 Create the following directory structure inside your theme directory.
-
 * ipkg
 * htdocs
   * luci-static
     * `mytheme`
 * luasrc
   * view
-    * themes
+   * themes
       * `mytheme`
 * root
   * etc
-    * uci-defaults
+   * uci-defaults
 
 
 ## Designing
@@ -56,12 +55,22 @@ You should refer to this directory in your header and footer templates as: `<%=m
 If you are done with your work there are two last steps to do.
 To make your theme OpenWrt-capable and selectable on the settings page you should now create a file `root/etc/uci-defaults/luci-theme-mytheme` with the following contents:
 ```sh
-#!/bin/sh
-uci batch <<-EOF
-        set luci.themes.MyTheme=/luci-static/mytheme
-        commit luci
-EOF
+	#!/bin/sh
+	uci batch <<-EOF
+	        set luci.themes.MyTheme=/luci-static/mytheme
+	        commit luci
+	EOF
 exit 0
 ```
+
+and another file `ipkg/postinst` with the following content:
+	
+	#!/bin/sh
+	[ -n "${IPKG_INSTROOT}" ] || {
+	        ( . /etc/uci-defaults/luci-theme-mytheme ) &&        rm -f /etc/uci-defaults/luci-theme-mytheme
+	}
+	
+
+This is some OpenWrt magic to correctly register the template with LuCI when it gets installed.
 
 That's all. Now send your theme to the LuCI developers to get it into the development repository - if you like.
