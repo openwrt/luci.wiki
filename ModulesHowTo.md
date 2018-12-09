@@ -27,8 +27,8 @@ You can assign more attributes by manipulating the node table returned by the en
 
 * `i18n` defines which translation file should be automatically loaded when the page gets requested
 * `dependent` protects plugins to be called out of their context if a parent node is missing
-* *leaf* stops parsing the request at this node and goes no further in the dispatching tree
-* *sysauth* requires the user to authenticate with a given system user account
+* `leaf` stops parsing the request at this node and goes no further in the dispatching tree
+* `sysauth` requires the user to authenticate with a given system user account
 
 
 # It's all about names (Naming and the module file)
