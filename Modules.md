@@ -56,7 +56,7 @@ See IPKG documentation for details.
 
 
 ## OpenWRT feed integration
-If you want to add your module to the LuCI OpenWRT feed you have to add several sections to the contrib/package/luci/Makefile.
+If you want to add your module to the LuCI OpenWRT feed you have to add several sections to the `contrib/package/luci/Makefile`.
 
 For a Web UI applications this is:
 
@@ -72,14 +72,14 @@ endef
 A package installation target:
 ```Makefile
 define Package/luci-app-YOURMODULE/install
-        $(call Package/luci/install/template,$(1),applications/YOURMODULE)
+  $(call Package/luci/install/template,$(1),applications/YOURMODULE)
 endef
 ```
 
 A module build instruction:
 ```Makefile
 ifneq ($(CONFIG_PACKAGE_luci-app-YOURMODULE),)
-        PKG_SELECTED_MODULES+=applications/YOURMODULE
+  PKG_SELECTED_MODULES+=applications/YOURMODULE
 endif
 ```
 
