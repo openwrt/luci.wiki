@@ -11,12 +11,14 @@ This Reference covers **the basics** of the CBI system.
 
 ## class Map (config, title, description)
 This is the root object of the model.
+
 * `config:` configuration filename to be mapped, see [UCI documentation](https://openwrt.org/docs/techref/uci) and the files in `/etc/config`
 * `title:` title shown in the UI
 * `description:` description shown in the UI
 
 #### function :section (sectionclass, ...)
 Creates a new section
+
 * `sectionclass`: a class object of the section
 * _additional parameters passed to the constructor of the section class_
 
@@ -33,6 +35,7 @@ To instantiate use: `Map:section(NamedSection, "name", "type", "title", "descrip
 
 #### function :option(optionclass, ...)
 Creates a new option
+
 * `optionclass:` a class object of the section
 * _additional parameters passed to the constructor of the option class_
 
@@ -50,12 +53,14 @@ Parse optional options
 ## class TypedSection (type, title, description)
 An object describing a group of UCI sections selected by their type.<br />
 To instantiate use: `Map:section(TypedSection, "type", "title", "description")`
+
 * `type:` UCI section type
 * `title:` The title shown in the UI
 * `description:` description shown in the UI
 
 #### function :option(optionclass, ...)
 Creates a new option
+
  `optionclass:` a class object of the section
  _additional parameters passed to the constructor of the option class_
 
@@ -68,7 +73,7 @@ For all other sections it should return the section name as given in the second 
 Allows the user to remove and recreate the configuration section
 
 #### property .dynamic = false
-Marks this section as dynamic. Dynamic sections can contain an undefinded number of completely userdefined options.
+Marks this section as dynamic. Dynamic sections can contain an undefined number of completely user defined options.
 
 #### property .optional = true
 Parse optional options
@@ -82,6 +87,7 @@ Do not show UCI section names
 An object describing an option in a section of a UCI File. Creates a standard text field in the formular.<br />
 To instantiate use: `NamedSection:option(Value, "option", "title", "description")`<br />
  or `TypedSection:option(Value, "option", "title", "description")`
+
 * `option:` UCI option name
 * `title:` The title shown in the UI
 * `description:` description shown in the UI
@@ -115,6 +121,7 @@ An object describing an option in a section of a UCI File.<br />
 Creates a list box or list of radio (for selecting one of many choices) in the formular.<br />
 To instantiate use: `NamedSection:option(ListValue, "option", "title", "description")`<br />
 or `TypedSection:option(ListValue, "option", "title", "description")`
+
 * `option:` UCI option name
 * `title:` The title shown in the UI
 * `description:` description shown in the UI
@@ -148,6 +155,7 @@ An object describing an option with two possible values in a section of a UCI Fi
 Creates a checkbox field in the formular.<br />
 To instantiate use: `NamedSection:option(Flag, "option", "title", "description")`<br />
  or `TypedSection:option(Flag, "option", "title", "description")`
+
 * `option:` UCI option name
 * `title:` The title shown in the UI
 * `description:` description shown in the UI
@@ -178,6 +186,7 @@ An object describing an option in a section of a UCI File.<br />
 Creates a list of checkboxed or a multiselectable list as form fields.<br />
 To instantiate use: `NamedSection:option(MultiValue, "option", "title", "description")`<br />
  or `TypedSection:option(MultiValue, "option", "title", "description")`
+
 * `option:` UCI option name
 * `title:` The title shown in the UI
 * `description:` description shown in the UI
@@ -199,7 +208,7 @@ The string which will be used to delimit the values inside stored option
 The default value
 
 #### property .optional = false
-Marks this option as optional, implies .rmempty = true
+Marks this option as optional, implies `.rmempty = true`
 
 #### property .rmempty = true
 Removes this option from the configuration file when the user enters an empty value
@@ -223,6 +232,7 @@ A extensible list of user-defined values. Stores Values into a UCI list
 Creates a readonly text in the form. !It writes no data to UCI!<br />
 To instantiate use: `NamedSection:option(DummyValue, "option", "title", "description")`<br />
  or `TypedSection:option(DummyValue, "option", "title", "description")`
+
 * `option:` UCI option name
 * `title:` The title shown in the UI
 * `description:` description shown in the UI
