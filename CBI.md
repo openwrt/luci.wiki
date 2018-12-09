@@ -54,6 +54,15 @@ To instantiate use: `Map:section(TypedSection, "type", "title", "description")`
 * `title:` The title shown in the UI
 * `description:` description shown in the UI
 
+#### function :option(optionclass, ...)
+Creates a new option
+* `optionclass:` a class object of the section
+* _additional parameters passed to the constructor of the option class_
+
+#### function :depends(key, value)
+Only show this option field if another option `key` is set to `value` in the same section.<br />
+If you call this function several times the dependencies will be linked with **"or"**
+
 #### function .filter(self, section) -abstract-
 You can override this function to filter certain sections that will not be parsed.
 The filter function will be called for every section that should be parsed and returns `nil` for sections that should be filtered.
@@ -148,7 +157,7 @@ To instantiate use: `NamedSection:option(Flag, "option", "title", "description")
 * `description:` description shown in the UI
 
 #### function :depends (key, value)
-Only show this option field if another option `key` is set to _value_ in the same section.<br />
+Only show this option field if another option `key` is set to `value` in the same section.<br />
 If you call this function several times the dependencies will be linked with **"or"**
 
 #### property .default = nil
@@ -222,7 +231,7 @@ To instantiate use: `NamedSection:option(DummyValue, "option", "title", "descrip
 * `title:` The title shown in the UI
 * `description:` description shown in the UI
 
-#### property :depends (key, value)
+#### function :depends (key, value)
 Only show this option field if another option `key` is set to `value` in the same section.<br />
 If you call this function several times the dependencies will be linked with **"or"**
 
