@@ -4,19 +4,22 @@ This Howto shows how to use it and provides information about available function
 
 
 ## Basics
-To enable the API, install the following package and restart <code>uhttpd</code>:
+To enable the API, install the following package and restart `uhttpd`:
 
 ```bash
 opkg install luci-mod-rpc
 /etc/init.d/uhttpd restart
 ```
 
-LuCI comes with an efficient JSON De-/Encoder together with a JSON-RPC-Server which implements the **JSON-RPC 1.0** and 2.0 (partly) specifications. The LuCI JSON-RPC server offers several independent APIs. Therefore you have to use **different URLs for every exported library**.
+LuCI comes with an efficient JSON De-/Encoder together with a JSON-RPC-Server which implements the JSON-RPC 1.0 and 2.0 (partly) specifications. The LuCI JSON-RPC server offers several independent APIs. Therefore you have to use **different URLs for every exported library**.
 Assuming your LuCI-Installation can be reached through `/cgi-bin/luci`, any exported library can be reached via `/cgi-bin/luci/rpc/LIBRARY`.
+
 
 ## Authentication
 Most exported libraries will require a valid authentication to be called with. If you get an `HTTP 403 Forbidden` status code you are probably missing a valid authentication token.
-To get such a token you have to call the `login` method of the RPC-Library `auth`. Following our example from above this login function would be provided at `/cgi-bin/luci/rpc/auth`. The function accepts 2 parameters: `username` and `password` (of a valid user account on the host system) and returns an authentication token.
+To get such a token you have to call the `login` method of the RPC-Library `auth`.
+Following our example from above this login function would be provided at `/cgi-bin/luci/rpc/auth`.
+The function accepts 2 parameters: `username` and `password` (of a valid user account on the host system) and returns an authentication token.
 
 Example:
 ```bash
@@ -36,14 +39,15 @@ response:
 {"id":1,"result":"65e60c5a93b2f2c05e61681bf5e94b49","error":null}
 ```
 
-If you want to call any exported library which requires an authentication token you have to append it as an URL parameter auth to the RPC-Server URL. For example, instead of calling ```/cgi-bin/luci/rpc/LIBRARY```, you should  call ```/cgi-bin/luci/rpc/LIBRARY?auth=TOKEN```.
+If you want to call any exported library which requires an authentication token you have to append it as an URL parameter auth to the RPC-Server URL.
+E.g. instead of calling `/cgi-bin/luci/rpc/LIBRARY` you should call `/cgi-bin/luci/rpc/LIBRARY?auth=TOKEN`.
 
 If your JSON-RPC client is Cookie-aware (like most browsers are) you will receive the authentication token also with a session cookie and probably don't have to append it to the RPC-Server URL.
 
 
 ## Exported Libraries
 ### uci
-The UCI-Library ```/rpc/uci``` offers functionality to interact with the Universal Configuration Interface.
+The UCI-Library `/rpc/uci` offers functionality to interact with the Universal Configuration Interface.
 
 **Exported Functions:**
 * [(string) add(config, type)](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.uci.html#Cursor.add)
@@ -61,16 +65,17 @@ The UCI-Library ```/rpc/uci``` offers functionality to interact with the Univers
 * [(boolean) set(config, section, option, value)](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.uci.html#Cursor.set)
 * [(boolean) tset(config, section, values)](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.uci.html#Cursor.tset)
 
-### fs
-The Filesystem library ```/rpc/fs``` offers functionality to interact with the filesystem on the host machine.
+###fs
+The Filesystem library `/rpc/fs` offers functionality to interact with the filesystem on the host machine.
 
 **Exported Functions:**
+
 * [Complete luci.fs library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.fs.html)
 
-**Note:** All functions are exported as they are except for ```readfile``` which encodes its return value in base64 and ```writefile``` which only accepts base64 encoded data as second argument. Note that both functions will only be available when the ```luasocket``` packet is installed on the hostsystem.
+**Note:** All functions are exported as they are except for `readfile` which encodes its return value in base64 and `writefile` which only accepts base64 encoded data as second argument. Note that both functions will only be available when the `luasocket` packet is installed on the hostsystem.
 
 ### sys
-The System library ```/rpc/sys``` offers functionality to interact with the operating system on the host machine.
+The System library `/rpc/sys` offers functionality to interact with the operating system on the host machine.
 
 **Exported Functions:**
 * [Complete luci.sys library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.html)
@@ -81,7 +86,8 @@ The System library ```/rpc/sys``` offers functionality to interact with the oper
 * [Complete luci.sys.wifi library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.sys.wifi.html) with prefix ```wifi```.
 
 ### ipkg
-The IPKG library ```/rpc/ipkg``` offers functionality to interact with the package manager (IPKG or OPKG) on the host machine.
+The IPKG library `/rpc/ipkg` offers functionality to interact with the package manager (IPKG or OPKG) on the host machine.
 
 **Exported Functions:**
 * [Complete luci.model.ipkg library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.ipkg.html)
+
