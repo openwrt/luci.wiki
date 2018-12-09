@@ -1,5 +1,5 @@
 # HowTo: Using the JSON-RPC API
-LuCI provides some of its libraries to external applications through a JSON-RPC API.
+LuCI provides some of its libraries to external applications through a [JSON-RPC](https://en.wikipedia.org/wiki/JSON-RPC) API.
 This Howto shows how to use it and provides information about available functions.
 
 
@@ -65,14 +65,14 @@ The UCI-Library `/rpc/uci` offers functionality to interact with the Universal C
 * [(boolean) set(config, section, option, value)](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.uci.html#Cursor.set)
 * [(boolean) tset(config, section, values)](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.model.uci.html#Cursor.tset)
 
-###fs
+### fs
 The Filesystem library `/rpc/fs` offers functionality to interact with the filesystem on the host machine.
 
 **Exported Functions:**
 
 * [Complete luci.fs library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/documentation/api/modules/luci.fs.html)
 
-**Note:** All functions are exported as they are except for `readfile` which encodes its return value in base64 and `writefile` which only accepts base64 encoded data as second argument. Note that both functions will only be available when the `luasocket` packet is installed on the hostsystem.
+**Note:** All functions are exported as they are except for `readfile` which encodes its return value in [Base64](https://en.wikipedia.org/wiki/Base64) and `writefile` which only accepts Base64 encoded data as second argument. Note that both functions will only be available when the `luasocket` packet is installed on the host system.
 
 ### sys
 The System library `/rpc/sys` offers functionality to interact with the operating system on the host machine.
