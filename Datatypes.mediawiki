@@ -88,9 +88,9 @@ Verify if the value is an IPv4 address.
 Example: <code>198.51.100.49</code>
 
 === ip4prefix ===
-Verify if the value is an IPv4 address and allow to add a mask.
+Verify if the value is a ip4prefix between 0 and 32.
 
-Example: <code>203.0.113.0/24</code>
+Example: <code>24</code>
 
 === ip6addr ===
 Verify if the value is an IPv6 address.
@@ -98,9 +98,9 @@ Verify if the value is an IPv6 address.
 Example: <code>2001:db8:1200::ab:45ff:fe12:3456</code>
 
 === ip6prefix ===
-Verify if the value is an IPv6 address and allow to add a mask.
+Verify if the value is a ip6prefix between 0 and 128.
 
-Example: <code>2001:db8:1234::/48</code>
+Example: <code>64</code>
 
 === port ===
 Verify if the value is a port between 0 and 65535.
