@@ -7,8 +7,8 @@ At the time of writing the current stable branch is `openwrt-18.06` which is use
 
 You can checkout the branch via Git using:
 
-   git clone https://github.com/openwrt/luci.git
-   git checkout luci-0.12
+    git clone https://github.com/openwrt/luci.git
+    git checkout luci-0.12
 
 ## Development Master
 
