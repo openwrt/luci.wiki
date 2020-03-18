@@ -65,6 +65,15 @@ The UCI-Library `/rpc/uci` offers functionality to interact with the Universal C
 * [(boolean) set(config, section, option, value)](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.model.uci.html#Cursor.set)
 * [(boolean) tset(config, section, values)](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.model.uci.html#Cursor.tset)
 
+Example:
+```bash
+curl http://<hostname>/cgi-bin/luci/rpc/uci?auth=yourtoken --data '
+{
+  "method": "get_all",
+  "params": [ "network" ]
+}'
+```
+
 ### fs
 The Filesystem library `/rpc/fs` offers functionality to interact with the filesystem on the host machine.
 
