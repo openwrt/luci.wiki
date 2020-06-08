@@ -13,13 +13,14 @@ Here you'll find official references and howtos regarding the LuCI projects and 
 * [[JsonRpcHowTo|HowTo: Using the JSON-RPC API]]
 * [https://github.com/openwrt/luci/blob/master/CONTRIBUTING.md HowTo: Submitting patches]
 
-* [[Modules|Reference: LuCI Modules]]
-* [[i18n|Reference: i18n]]
-* [[Templates|Reference: Templates]]
-* [[CBI|Reference: CBI]]
-* [[Datatypes|Reference: CBI Datatypes]]
+* [https://openwrt.github.io/luci/api/ Reference: LuCI API documentation] (Lua)
+* [https://openwrt.github.io/luci/jsapi/ Reference: LuCI JavaScript API documentation] (client-side)
+* [https://openwrt.github.io/luci/api/modules/nixio.html Reference: Nixio API documentation]
+
+* [[Modules|Tutorial: LuCI Modules]]
+* [[i18n|Tutorial: i18n]]
+* [[Templates|Tutorial: Templates]]
+* [[CBI|Reference: CBI]] (FIXME: obsolete now that we have client-side CBI in Javascript?)
+* [[Datatypes|Reference: CBI Datatypes]] (FIXME: same as above)
 * [[LMO|Reference: LMO file format]]
 
-* [https://openwrt.github.io/luci/api/ LuCI API documentation] (Lua)
-* [https://openwrt.github.io/luci/jsapi/ LuCI JavaScript API documentation] (client-side)
-* [https://openwrt.github.io/luci/api/modules/nixio.html Nixio API documentation]
