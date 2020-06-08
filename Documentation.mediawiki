@@ -20,6 +20,6 @@ Here you'll find official references and howtos regarding the LuCI projects and 
 * [[Datatypes|Reference: CBI Datatypes]]
 * [[LMO|Reference: LMO file format]]
 
-* [https://htmlpreview.github.io/?https://github.com/openwrt/luci/blob/master/docs/api/index.html LuCI API documentation]
-* [https://htmlpreview.github.io/?https://github.com/openwrt/luci/blob/master/docs/jsapi/index.html Client side JavaScript API documentation]
-* [https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/nixio.html Nixio API documentation]
+* [https://openwrt.github.io/luci/api/ LuCI API documentation] (Lua)
+* [https://openwrt.github.io/luci/jsapi/ LuCI JavaScript API documentation] (client-side)
+* [https://openwrt.github.io/luci/api/modules/nixio.html Nixio API documentation]
