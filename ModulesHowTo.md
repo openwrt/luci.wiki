@@ -7,6 +7,8 @@ For this tutorial we refer to your LuCI installation directory as `lucidir` (`/u
 
 If you are working with the development environment replace `lucidir` with `/path/to/your/luci/checkout/applications/myapplication/luasrc` (this is a default empty module you can use for your experiments) and your LuCI installation can probably be reached via http://localhost:8080/luci/ after you ran `make runhttpd`.
 
+When testing on a live installation, after editing the index files remove the folder `/tmp/luci-modulecache/` and the file `/tmp/luci-indexcache`, then refresh the LUCI page to apply your edits.
+
 ## Show me the way (The dispatching process)
 To write a module you need to understand the basics of the dispatching process in LuCI.
 LuCI uses a dispatching tree that will be built by executing the index-Function of every available controller.
