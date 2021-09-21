@@ -1,11 +1,11 @@
 # HowTo: Write Modules
 
-**Note:** If you plan to integrate your module into LuCI, you should read the [Module Reference](./Modules) before.
+**Note:** If you plan to integrate your module into LuCI, you should read the [Module Reference](./Modules) in advance.
 
 This tutorial describes how to write your own modules for the LuCI WebUI.
 For this tutorial we refer to your LuCI installation directory as `lucidir` (`/usr/lib/lua/luci` if you are working with an installed version) and assume your LuCI installation is reachable through your webserver via `/cgi-bin/luci`.
 
-If you are working with the development environment replace `lucidir` with `/path/to/your/luci/checkout/applications/myapplication/luasrc` (this is a default empty module you can use for your experiments) and your LuCI installation can probably be reached via http://localhost:8080/luci/ after you ran `make runhttpd`.
+If you are working with the development environment replace `lucidir` with `/path/to/your/luci/checkout/applications/myapplication/luasrc` (this is a default empty module you can use for your experiments) and your LuCI installation can probably be reached via http://localhost:8080/luci/ after you run `make runhttpd`.
 
 When testing on a live installation, after editing the index files remove the folder `/tmp/luci-modulecache/` and the file `/tmp/luci-indexcache`, then refresh the LUCI page to apply your edits.
 
@@ -34,11 +34,11 @@ You can assign more attributes by manipulating the node table returned by the en
 
 
 # It's all about names (Naming and the module file)
-Now that you know the basics about dispatching, we can start writing modules. But before you have to choose the category and name of your new digital child.
+Now that you know the basics about dispatching, we can start writing modules. Now, choose the category and name of your new digital child.
 
-We assume you want to create a new application `myapp` with a module `mymodule`.
+Let's assume you want to create a new application `myapp` with a module `mymodule`.
 
-So you have to create a new subdirectory `lucidir/controller/myapp` with a file `mymodule.lua` with the following content:
+So you have to create a new sub-directory `lucidir/controller/myapp` with a file `mymodule.lua` with the following content:
 ```lua
 module("luci.controller.myapp.mymodule", package.seeall)
 
@@ -48,18 +48,18 @@ end
 ```
 
 The first line is required for Lua to correctly identify the module and create its scope.
-The index-Function will be used to register actions in the dispatching tree.
+The `index`-Function will be used to register actions in the dispatching tree.
 
 
 
 ## Teaching your new child (Actions)
-So it is there and has a name but it has no actions.
+So it has a name, but no actions.
 
-We assume you want to reuse your module myapp.mymodule that you begun in the last step.
+We assume you want to reuse your module myapp.mymodule that you began in the last step.
 
 
 ### Actions
-Reopen `lucidir/controller/myapp/mymodule.lua` and just add a function to it so that its content looks like this example:
+Reopen `lucidir/controller/myapp/mymodule.lua` and just add a function to it with:
 ```lua
 module("luci.controller.myapp.mymodule", package.seeall)
 
@@ -74,14 +74,14 @@ function action_tryme()
 end
 ```
 
-And now type `/cgi-bin/luci/click/here/now` (`http://localhost:8080/luci/click/here/now` if you are using the development environment) in your browser.
+And now visit the path `/cgi-bin/luci/click/here/now` (`http://localhost:8080/luci/click/here/now` if you are using the development environment) in your browser.
 
-You see these action functions simple have to be added to a dispatching entry.
+These action functions simply have to be added to a dispatching entry.
 
-As you might or might not know: CGI specification requires you to send a `Content-Type` header before you can send your content. You will find several shortcuts (like the one used above) as well as redirecting functions in the module `luci.http`
+As you may or may not know: CGI specification requires you to send a `Content-Type` header before you can send your content. You will find several shortcuts (like the one used above) as well as redirecting functions in the module `luci.http`
 
 ### Views
-If you only want to show the user a text or some interesting familiy photos it may be enough to use a HTML-template. These templates can also include some Lua code but be aware that writing whole office suites by only using these templates might be called "dirty" by other developers.
+If you only want to show the user text or some interesting family photos, it may be enough to use a HTML-template. These templates can also include some Lua code but be aware that writing whole office-suites by only using these templates might be considered "dirty" by other developers.
 
 Now let's create a little template `lucidir/view/myapp-mymodule/helloworld.htm` with the content:
 
@@ -92,20 +92,20 @@ Now let's create a little template `lucidir/view/myapp-mymodule/helloworld.htm` 
 ```
 
 
-and add the following line to the index-Function of your module file.
+and add the following line to the `index`-Function of your module file.
 ```lua
 entry({"my", "new", "template"}, template("myapp-mymodule/helloworld"), "Hello world", 20).dependent=false
 ```
 
-Now type `/cgi-bin/luci/my/new/template` (`http://localhost:8080/luci/my/new/template` if you are using the development environment) in your browser.
+Now visit the path `/cgi-bin/luci/my/new/template` (`http://localhost:8080/luci/my/new/template` if you are using the development environment) in your browser.
 
-You may notice those fancy `<% %>`-Tags, these are [template markups](./Templates) used by the LuCI template processor.
+You may notice those special `<% %>`-Tags, these are [template markups](./Templates) used by the LuCI template processor.
 It is always good to include header and footer at the beginning and end of a template as those create the default design and menu.
 
 ### CBI models
-The CBI is one of the uber coolest features of LuCI. It creates a formular based user interface and saves its contents to a specific UCI config file. You only have to describe the structure of the configuration file in a CBI model file and Luci does the rest of the work. This includes generating, parsing and validating a XHTML form and reading and writing the UCI file.
+The CBI is one of the coolest features of LuCI. It creates a formulae based user interface and saves its contents to a specific UCI config file. You only have to describe the structure of the configuration file in a CBI model file and Luci does the rest of the work. This includes generating, parsing and validating a XHTML form and reading and writing the UCI file.
 
-So let's be serious at least for this paragraph and create a real pratical example `lucidir/model/cbi/myapp-mymodule/netifaces.lua` with the following contents:
+So let's be serious at least for this paragraph and create a practical example `lucidir/model/cbi/myapp-mymodule/netifaces.lua` with the following contents:
 
 ```lua
 m = Map("network", "Network") -- We want to edit the uci config file /etc/config/network
@@ -146,9 +146,9 @@ gw.rmempty = true -- Remove entry if it is empty
 return m -- Returns the map
 ```
 
-and of course don't forget to add something like this to your module's index-Function.
+and of course remember to add something like this to your module's `index`-Function.
 ```lua
 entry({"admin", "network", "interfaces"}, cbi("myapp-mymodule/netifaces"), "Network interfaces", 30).dependent=false
 ```
 
-There are many more features, see [the CBI reference](./CBI) and the modules shipped with LuCI.
+There are many more features. See [the CBI reference](./CBI) and the modules shipped with LuCI.
