@@ -2,7 +2,7 @@
 Here you'll find official references and howtos regarding the LuCI projects and libraries written by the LuCI Developers.
 
 === For Users ===
-* [http://wiki.openwrt.org/doc/uci official UCI-Documentation]
+* [https://openwrt.org/docs/guide-user/base-system/uci official UCI-Documentation]
 
 === For Developers ===
 * [[LuCI-0.10|Important changes in LuCI 0.10.x]]
