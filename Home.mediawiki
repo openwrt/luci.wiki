@@ -18,7 +18,7 @@ The LuCI source has been moved to https://github.com/openwrt/luci under the umbr
 * Documentation: [[Documentation|References and HowTos]]
 * <del>Translation Portal: [http://i18n.luci.subsignal.org i18n.luci.subsignal.org]</del>
 * <del>Development Progress: [http://luci.subsignal.org/trac/timeline Trac-Timeline]</del>
-* Mailing List: [https://lists.subsignal.org/mailman/listinfo/luci luci-at-lists.subsignal.org]
+* Mailing List: [http://lists.subsignal.org/mailman/listinfo/luci luci-at-lists.subsignal.org]
 * Bugs and Features: [https://github.com/openwrt/luci/issues Issues]
 * License: [[License|Open Source Licensing Information]]
 
