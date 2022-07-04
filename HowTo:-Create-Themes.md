@@ -23,11 +23,11 @@ Create the following directory structure inside your theme directory.
     * `mytheme`
 * luasrc
   * view
-   * themes
+    * themes
       * `mytheme`
 * root
   * etc
-   * uci-defaults
+    * uci-defaults
 
 
 ## Designing
