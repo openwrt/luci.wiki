@@ -7,7 +7,7 @@ This Howto shows how to use it and provides information about available function
 To enable the API, install the following package and restart `uhttpd`:
 
 ```bash
-opkg install luci-mod-rpc luci-lib-ipkg 
+opkg install luci-mod-rpc luci-lib-ipkg luci-compat
 /etc/init.d/uhttpd restart
 ```
 
