@@ -9,10 +9,15 @@ For this tutorial we refer to your LuCI installation directory as `lucidir` (`/u
  ̶I̶f̶ ̶y̶o̶u̶ ̶a̶r̶e̶ ̶w̶o̶r̶k̶i̶n̶g̶ ̶w̶i̶t̶h̶ ̶t̶h̶e̶ ̶d̶e̶v̶e̶l̶o̶p̶m̶e̶n̶t̶ ̶e̶n̶v̶i̶r̶o̶n̶m̶e̶n̶t̶ ̶r̶e̶p̶l̶a̶c̶e̶ ̶`̶l̶u̶c̶i̶d̶i̶r̶`̶ ̶w̶i̶t̶h̶ ̶`̶/̶p̶a̶t̶h̶/̶t̶o̶/̶y̶o̶u̶r̶/̶l̶u̶c̶i̶/̶c̶h̶e̶c̶k̶o̶u̶t̶/̶a̶p̶p̶l̶i̶c̶a̶t̶i̶o̶n̶s̶/̶m̶y̶a̶p̶p̶l̶i̶c̶a̶t̶i̶o̶n̶/̶l̶u̶a̶s̶r̶c̶`̶ ̶(̶t̶h̶i̶s̶ ̶i̶s̶ ̶a̶ ̶d̶e̶f̶a̶u̶l̶t̶ ̶e̶m̶p̶t̶y̶ ̶m̶o̶d̶u̶l̶e̶ ̶y̶o̶u̶ ̶c̶a̶n̶ ̶u̶s̶e̶ ̶f̶o̶r̶ ̶y̶o̶u̶r̶ ̶e̶x̶p̶e̶r̶i̶m̶e̶n̶t̶s̶)̶ ̶a̶n̶d̶ ̶y̶o̶u̶r̶ ̶L̶u̶C̶I̶ ̶i̶n̶s̶t̶a̶l̶l̶a̶t̶i̶o̶n̶ ̶c̶a̶n̶ ̶p̶r̶o̶b̶a̶b̶l̶y̶ ̶b̶e̶ ̶r̶e̶a̶c̶h̶e̶d̶ ̶v̶i̶a̶ ̶h̶t̶t̶p̶:̶/̶/̶l̶o̶c̶a̶l̶h̶o̶s̶t̶:̶8̶0̶8̶0̶/̶l̶u̶c̶i̶/̶ ̶a̶f̶t̶e̶r̶ ̶y̶o̶u̶ ̶r̶u̶n̶ ̶`̶m̶a̶k̶e̶ ̶r̶u̶n̶h̶t̶t̶p̶d̶`̶.̶
 
 The recommended way to do this is now:
+
 Install OpenWRT on your router/device (You could use a QEMU image in theory)
+
 Install SSHFS on your host
+
 Mount your routers' root (/) someplace on your development host (eg. /mnt/router)
+
 Then open /mnt/router/(lucidir) in your favorite development studio
+
 Extra: Add configurations to your dev studio which will delete the luci cache (detailed below) and then open a browser window to your routers' configuration page in order to see your module/application.
 
 
