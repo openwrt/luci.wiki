@@ -69,9 +69,9 @@ In order to process a LMO file, an implementation would have to do the following
 1. Calculate the unsigned 32bit hash of the entries key value (see "Hash Function" section below)
 2. Obtain the archive index
 3. Iterate through the linked index list, perform the following steps for each entry:
-  1. Compare the entry hash value with the calculated hash from step 1
-  2. If the hash values are equal proceed with step 4
-  3. Select the next entry and repeat from step 3.1
+   1. Compare the entry hash value with the calculated hash from step 1
+   2. If the hash values are equal proceed with step 4
+   3. Select the next entry and repeat from step 3.1
 4. Seek to the file offset specified in the selected entry
 5. Read as much bytes as specified in the entry length into a buffer
 6. Return the buffer value
@@ -81,58 +81,58 @@ In order to process a LMO file, an implementation would have to do the following
 The current LuCI-LMO implementation uses the "Super Fast Hash" function which was kindly put in the public domain by it's original author. See http://www.azillionmonkeys.com/qed/hash.html for details. Below is the C-Implementation of this function:
 
 ```c
-	#if (defined(__GNUC__) && defined(__i386__))
-	#define sfh_get16(d) (*((const uint16_t *) (d)))
-	#else
-	#define sfh_get16(d) ((((uint32_t)(((const uint8_t *)(d))[1])) << 8)\
-						   +(uint32_t)(((const uint8_t *)(d))[0]) )
-	#endif
-	
-	uint32_t sfh_hash(const char * data, int len)
-	{
-		uint32_t hash = len, tmp;
-		int rem;
-	
+#if (defined(__GNUC__) && defined(__i386__))
+#define sfh_get16(d) (*((const uint16_t *) (d)))
+#else
+#define sfh_get16(d) ((((uint32_t)(((const uint8_t *)(d))[1])) << 8)\
+					   +(uint32_t)(((const uint8_t *)(d))[0]) )
+#endif
+
+uint32_t sfh_hash(const char * data, int len)
+{
+	uint32_t hash = len, tmp;
+	int rem;
+
 	if (len <= 0 || data == NULL) return 0;
-	
-		rem = len & 3;
-		len >>= 2;
-	
-		/* Main loop */
-		for (;len > 0; len--) {
-			hash  += sfh_get16(data);
-			tmp    = (sfh_get16(data+2) << 11) ^ hash;
-			hash   = (hash << 16) ^ tmp;
-			data  += 2*sizeof(uint16_t);
-			hash  += hash >> 11;
-		}
-	
-		/* Handle end cases */
-		switch (rem) {
-			case 3: hash += sfh_get16(data);
-				hash ^= hash << 16;
-				hash ^= data[sizeof(uint16_t)] << 18;
-				hash += hash >> 11;
-				break;
-			case 2: hash += sfh_get16(data);
-				hash ^= hash << 11;
-				hash += hash >> 17;
-				break;
-			case 1: hash += *data;
-				hash ^= hash << 10;
-				hash += hash >> 1;
-		}
-	
-		/* Force "avalanching" of final 127 bits */
-		hash ^= hash << 3;
-		hash += hash >> 5;
-		hash ^= hash << 4;
-		hash += hash >> 17;
-		hash ^= hash << 25;
-		hash += hash >> 6;
-	
-		return hash;
+
+	rem = len & 3;
+	len >>= 2;
+
+	/* Main loop */
+	for (;len > 0; len--) {
+		hash  += sfh_get16(data);
+		tmp    = (sfh_get16(data+2) << 11) ^ hash;
+		hash   = (hash << 16) ^ tmp;
+		data  += 2*sizeof(uint16_t);
+		hash  += hash >> 11;
 	}
+
+	/* Handle end cases */
+	switch (rem) {
+		case 3: hash += sfh_get16(data);
+			hash ^= hash << 16;
+			hash ^= data[sizeof(uint16_t)] << 18;
+			hash += hash >> 11;
+			break;
+		case 2: hash += sfh_get16(data);
+			hash ^= hash << 11;
+			hash += hash >> 17;
+			break;
+		case 1: hash += *data;
+			hash ^= hash << 10;
+			hash += hash >> 1;
+	}
+
+	/* Force "avalanching" of final 127 bits */
+	hash ^= hash << 3;
+	hash += hash >> 5;
+	hash ^= hash << 4;
+	hash += hash >> 17;
+	hash ^= hash << 25;
+	hash += hash >> 6;
+
+	return hash;
+}
 ```
 
 # Reference Implementation
