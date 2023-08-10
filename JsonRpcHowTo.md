@@ -1,7 +1,11 @@
 # HowTo: Using the JSON-RPC API
+
 LuCI provides some of its libraries to external applications through a [JSON-RPC](https://en.wikipedia.org/wiki/JSON-RPC) API.
 This Howto shows how to use it and provides information about available functions.
 
+See also 
+* [rpcd](https://openwrt.org/docs/techref/rpcd)
+* [ubus](https://openwrt.org/docs/techref/ubus)
 
 ## Basics
 To enable the API, install the following package and restart `uhttpd`:
@@ -11,18 +15,21 @@ opkg install luci-mod-rpc luci-lib-ipkg luci-compat
 /etc/init.d/uhttpd restart
 ```
 
-LuCI comes with an efficient JSON De-/Encoder together with a JSON-RPC-Server which implements the JSON-RPC 1.0 and 2.0 (partly) specifications. The LuCI JSON-RPC server offers several independent APIs. Therefore you have to use **different URLs for every exported library**.
+LuCI comes with an efficient JSON De-/Encoder together with a JSON-RPC-Server which implements the JSON-RPC 1.0 and 2.0 (partly) specifications.
+The LuCI JSON-RPC server offers several independent APIs.
+Therefore you have to use **different URLs for every exported library**.
 Assuming your LuCI-Installation can be reached through `/cgi-bin/luci`, any exported library can be reached via `/cgi-bin/luci/rpc/LIBRARY`.
 
 
 ## Authentication
-Most exported libraries will require a valid authentication to be called with. If you get an `HTTP 403 Forbidden` status code you are probably missing a valid authentication token.
+Most exported libraries will require a valid authentication to be called with.
+If you get an `HTTP 403 Forbidden` status code you are probably missing a valid authentication token.
 To get such a token you have to call the `login` method of the RPC-Library `auth`.
 Following our example from above this login function would be provided at `/cgi-bin/luci/rpc/auth`.
 The function accepts 2 parameters: `username` and `password` (of a valid user account on the host system) and returns an authentication token.
 
 Example:
-```bash
+```sh
 curl http://<hostname>/cgi-bin/luci/rpc/auth --data '
 {
   "id": 1,
@@ -66,7 +73,7 @@ The UCI-Library `/rpc/uci` offers functionality to interact with the Universal C
 * [(boolean) tset(config, section, values)](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.model.uci.html#Cursor.tset)
 
 Example:
-```bash
+```sh
 curl http://<hostname>/cgi-bin/luci/rpc/uci?auth=yourtoken --data '
 {
   "method": "get_all",
@@ -81,21 +88,22 @@ The Filesystem library `/rpc/fs` offers functionality to interact with the files
 
 * [Complete luci.fs library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.fs.html)
 
-**Note:** All functions are exported as they are except for `readfile` which encodes its return value in [Base64](https://en.wikipedia.org/wiki/Base64) and `writefile` which only accepts Base64 encoded data as second argument. Note that both functions will only be available when the `luasocket` packet is installed on the host system.
+**Note:** All functions are exported as they are except for `readfile` which encodes its return value in [Base64](https://en.wikipedia.org/wiki/Base64) and `writefile` which only accepts Base64 encoded data as second argument.
+Note that both functions will only be available when the `luasocket` packet is installed on the host system.
 
 ### sys
 The System library `/rpc/sys` offers functionality to interact with the operating system on the host machine.
 
 **Exported Functions:**
 * [Complete luci.sys library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.sys.html)
-* [Complete luci.sys.group library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.sys.group.html) prefixing the method name with ```group.methodname```.
-* [Complete luci.sys.net library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.sys.net.html) prefixing the method name with ```net.methodname```.
-* [Complete luci.sys.process library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.sys.process.html) prefixing the method name with ```process.methodname```.
-* [Complete luci.sys.user library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.sys.user.html) with prefix ```user```.
-* [Complete luci.sys.wifi library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.sys.wifi.html) with prefix ```wifi```.
+* [Complete luci.sys.group library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.sys.group.html) prefixing the method name with `group.methodname`.
+* [Complete luci.sys.net library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.sys.net.html) prefixing the method name with `net.methodname`.
+* [Complete luci.sys.process library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.sys.process.html) prefixing the method name with `process.methodname`.
+* [Complete luci.sys.user library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.sys.user.html) with prefix `user`.
+* [Complete luci.sys.wifi library](https://htmlpreview.github.io/?https://raw.githubusercontent.com/openwrt/luci/master/docs/api/modules/luci.sys.wifi.html) with prefix `wifi`.
 
 Example:
-```bash
+```sh
 curl http://<hostname>/cgi-bin/luci/rpc/sys?auth=yourtoken --data '
 {
   "method": "net.conntrack"
