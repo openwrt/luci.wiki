@@ -2,7 +2,7 @@
 
 CBI models are Lua files describing the structure of an UCI config file and the resulting HTML form to be evaluated by the CBI parser.<br />
 All CBI model files must return an object of type `luci.cbi.Map`.<br />
-For a commented example of a CBI model, see the [Writing Modules tutorial](ModulesHowTo.md#cbimodels).
+For a commented example of a CBI model, see the [Writing Modules tutorial](./ModulesHowTo).
 
 The scope of a CBI model file is automatically extended by the contents of the module `luci.cbi` and the `translate` function from `luci.i18n`.
 
