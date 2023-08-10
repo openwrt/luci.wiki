@@ -1,7 +1,10 @@
-LMO is a simple binary format to pack language strings into a more efficient form. Although it's suitable to store any kind of key-value table, it's only used for the LuCI *.po based translation system at the moment. The abbreviation "LMO" stands for "Lua Machine Objects" in the style of the GNU gettext *.mo format.
+# LMO - Lua Machine Objects
 
+LMO is a simple binary format to pack language strings into a more efficient form.
+Although it's suitable to store any kind of key-value table, it's only used for the LuCI *.po based translation system at the moment.
+The abbreviation "LMO" stands for "Lua Machine Objects" in the style of the GNU gettext *.mo format.
 
-# Format Specification
+## Format Specification
 
 A LMO file is divided into two parts: the payload and the index lookup table.
 All segments of the file are 4 Byte aligned to ease reading and processing of the format.
@@ -50,11 +53,11 @@ Schema:
 	
 
 
-# Processing
+## Processing
 
 In order to process a LMO file, an implementation would have to do the following steps:
 
-## Read Index
+### Read Index
 
 1. Locate and open the archive file
 2. Seek to end of file - 4 bytes (sizeof(uint32_t))
@@ -64,7 +67,7 @@ In order to process a LMO file, an implementation would have to do the following
 6. Read each index entry until the index length is reached, read and byteswap 4 * uint32_t for each step
 7. Seek to begin of file
 
-## Read Entry
+### Read Entry
 
 1. Calculate the unsigned 32bit hash of the entries key value (see "Hash Function" section below)
 2. Obtain the archive index
@@ -76,7 +79,7 @@ In order to process a LMO file, an implementation would have to do the following
 5. Read as much bytes as specified in the entry length into a buffer
 6. Return the buffer value
 
-# Hash Function
+## Hash Function
 
 The current LuCI-LMO implementation uses the "Super Fast Hash" function which was kindly put in the public domain by it's original author. See http://www.azillionmonkeys.com/qed/hash.html for details. Below is the C-Implementation of this function:
 
@@ -135,7 +138,7 @@ uint32_t sfh_hash(const char * data, int len)
 }
 ```
 
-# Reference Implementation
+## Reference Implementation
 
 A reference implementation can be found here:
 https://github.com/openwrt/luci/blob/master/modules/luci-base/src/template_lmo.c
