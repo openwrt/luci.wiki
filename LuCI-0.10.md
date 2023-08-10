@@ -52,12 +52,8 @@ tr("some_key", "Some Text")
 
 ### Translation File Format
 
-Translation catalogs are now maintained in *.po format files. During build those get translated
-into [*.lmo archives](http://luci.subsignal.org/trac/wiki/Documentation/LMO).
-
-LuCI ships a [utility script](http://luci.subsignal.org/trac/browser/luci/branches/luci-0.10/build/i18n-lua2po.pl)
-in the build/ directory to convert old Lua translation files to the *.po format. The generated *.po files should
-be placed in the appropriate subdirectories within the top po/ file in the LuCI source tree.
+Translation catalogs are now maintained in `*.po` format files.
+During build those get translated into [*.lmo archives](https://github.com/openwrt/luci/wiki/LMO).
 
 #### Components built within the LuCI tree
 
@@ -77,9 +73,9 @@ include ../../build/module.mk
 
 #### Standalone components
 
-Authors who externally package LuCI components must prepare required *.lmo archives themselves.
-To convert existing Lua based message catalogs to the *.po format, the build/i18n-lua2po.pl helper script can be used.
-In order to convert *.po files into *.lmo files, the standalone "po2lmo" utility must be compiled as follows:
+Authors who externally package LuCI components must prepare required `*.lmo` archives themselves.
+To convert existing Lua based message catalogs to the `*.po` format, the `build/i18n-lua2po.pl` helper script can be used.
+In order to convert `*.po` files into `*.lmo` files, the standalone `po2lmo` utility must be compiled as follows:
 
 ```
 $ svn co http://svn.luci.subsignal.org/luci/branches/luci-0.10/libs/lmo
@@ -103,7 +99,7 @@ opt.datatype = "ip4addr"
 ```
 
 User provided data is validated once on the frontend via JavaScript and on the server side prior to saving it.
-A list of possible datatypes can be found in the [luci.cbi.datatypes](http://luci.subsignal.org/trac/browser/luci/branches/luci-0.10/libs/web/luasrc/cbi/datatypes.lua#L26) class.
+A list of possible datatypes can be found in the [luci.cbi.datatypes](https://github.com/openwrt/luci/blob/master/modules/luci-compat/luasrc/cbi/datatypes.lua) class.
 
 ### Validation
 
@@ -135,7 +131,7 @@ sct:tab("advanced", "Advanced Tab Title", "Advanced Tab Description")
 opt = sct:taboption("general", Value, "optname", "Title Text")
 ```
 
-The `tab()` function is declares a new tab and takes up to three arguments:
+The `tab()` function declares a new tab and takes up to three arguments:
   * Internal name of the tab, must be unique within the section
   * Title text of the tab
   * Optional description text for the tab
@@ -167,11 +163,11 @@ end
 
 The following hooks are defined:
 
-* `on_cancel`: The user pressed cancel within a multi-step Delegator or a SimpleForm instance 
+* `on_cancel`: The user pressed cancel within a multistep Delegator or a SimpleForm instance 
 * `on_init`: The CBI is about to render the Map object
 * `on_parse`: The CBI is about to read received HTTP form values
 * `on_save`, `on_before_save`: The CBI is about to save modified UCI configuration files
-* `on_after_save`: Modified UCI configuration files just got sav
+* `on_after_save`: Modified UCI configuration files just got saved
 * `on_before_commit`: The CBI is about to commit the changes
 * `on_commit`, `on_after_commit`, `on_before_apply`: Modified configurations got committed and the CBI is about to restart associated services
 * `on_apply`, `on_after_apply`: All changes where completely applied (only works on Map instances with the apply_on_parse attribute set)
