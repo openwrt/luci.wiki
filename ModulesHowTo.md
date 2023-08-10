@@ -5,12 +5,9 @@
 This tutorial describes how to write your own modules for the LuCI WebUI.
 For this tutorial we refer to your LuCI installation directory as `lucidir` (`/usr/lib/lua/luci` on your OpenWRT device) and assume your LuCI installation is reachable through your webserver via `http://192.168.1.1/cgi-bin/luci`.
 
-(**The following has not been supported since 2015**: [See Github Issue Here](https://github.com/openwrt/luci/issues/293#issuecomment-78080639) )
- ̶I̶f̶ ̶y̶o̶u̶ ̶a̶r̶e̶ ̶w̶o̶r̶k̶i̶n̶g̶ ̶w̶i̶t̶h̶ ̶t̶h̶e̶ ̶d̶e̶v̶e̶l̶o̶p̶m̶e̶n̶t̶ ̶e̶n̶v̶i̶r̶o̶n̶m̶e̶n̶t̶ ̶r̶e̶p̶l̶a̶c̶e̶ ̶`̶l̶u̶c̶i̶d̶i̶r̶`̶ ̶w̶i̶t̶h̶ ̶`̶/̶p̶a̶t̶h̶/̶t̶o̶/̶y̶o̶u̶r̶/̶l̶u̶c̶i̶/̶c̶h̶e̶c̶k̶o̶u̶t̶/̶a̶p̶p̶l̶i̶c̶a̶t̶i̶o̶n̶s̶/̶m̶y̶a̶p̶p̶l̶i̶c̶a̶t̶i̶o̶n̶/̶l̶u̶a̶s̶r̶c̶`̶ ̶(̶t̶h̶i̶s̶ ̶i̶s̶ ̶a̶ ̶d̶e̶f̶a̶u̶l̶t̶ ̶e̶m̶p̶t̶y̶ ̶m̶o̶d̶u̶l̶e̶ ̶y̶o̶u̶ ̶c̶a̶n̶ ̶u̶s̶e̶ ̶f̶o̶r̶ ̶y̶o̶u̶r̶ ̶e̶x̶p̶e̶r̶i̶m̶e̶n̶t̶s̶)̶ ̶a̶n̶d̶ ̶y̶o̶u̶r̶ ̶L̶u̶C̶I̶ ̶i̶n̶s̶t̶a̶l̶l̶a̶t̶i̶o̶n̶ ̶c̶a̶n̶ ̶p̶r̶o̶b̶a̶b̶l̶y̶ ̶b̶e̶ ̶r̶e̶a̶c̶h̶e̶d̶ ̶v̶i̶a̶ ̶h̶t̶t̶p̶:̶/̶/̶l̶o̶c̶a̶l̶h̶o̶s̶t̶:̶8̶0̶8̶0̶/̶l̶u̶c̶i̶/̶ ̶a̶f̶t̶e̶r̶ ̶y̶o̶u̶ ̶r̶u̶n̶ ̶`̶m̶a̶k̶e̶ ̶r̶u̶n̶h̶t̶t̶p̶d̶`̶.̶
+The recommended way to set up development environment:
 
-The recommended way to do this is now:
-
-Install OpenWRT on your router/device (You could use a QEMU image in theory)
+Install OpenWRT on your router/device (You could use a QEMU or VirtualBox image instead)
 
 Install SSHFS on your host
 
@@ -35,7 +32,7 @@ entry(path, target, title=nil, order=nil)
 ```
 
 * `path` is a table that describes the position in the dispatching tree: For example a path of `{"foo", "bar", "baz"}` would insert your node in `foo.bar.baz`.
-* `target` describes the action that will be taken when a user requests the node. There are several predefined ones of which the 3 most important (call, template, cbi) are described later on on this page
+* `target` describes the action that will be taken when a user requests the node. There are several predefined ones of which the 3 most important (call, template, cbi) are described later on this page
 * `title` defines the title that will be visible to the user in the menu (optional)
 * `order` is a number with which nodes on the same level will be sorted in the menu (optional)
 
@@ -95,7 +92,8 @@ These action functions simply have to be added to a dispatching entry.
 As you may or may not know: CGI specification requires you to send a `Content-Type` header before you can send your content. You will find several shortcuts (like the one used above) as well as redirecting functions in the module `luci.http`
 
 ### Views
-If you only want to show the user text or some interesting family photos, it may be enough to use a HTML-template. These templates can also include some Lua code but be aware that writing whole office-suites by only using these templates might be considered "dirty" by other developers.
+If you only want to show the user text or some interesting family photos, it may be enough to use an HTML-template.
+These templates can also include some Lua code but be aware that writing whole office-suites by only using these templates might be considered "dirty" by other developers.
 
 Now let's create a little template `lucidir/view/myapp-mymodule/helloworld.htm` with the content:
 
@@ -117,7 +115,10 @@ You may notice those special `<% %>`-Tags, these are [template markups](./Templa
 It is always good to include header and footer at the beginning and end of a template as those create the default design and menu.
 
 ### CBI models
-The CBI is one of the coolest features of LuCI. It creates a formulae based user interface and saves its contents to a specific UCI config file. You only have to describe the structure of the configuration file in a CBI model file and Luci does the rest of the work. This includes generating, parsing and validating a XHTML form and reading and writing the UCI file.
+The CBI is one of the coolest features of LuCI.
+It creates a formulae based user interface and saves its contents to a specific UCI config file.
+You only have to describe the structure of the configuration file in a CBI model file and Luci does the rest of the work.
+This includes generating, parsing and validating an XHTML form and reading and writing the UCI file.
 
 So let's be serious at least for this paragraph and create a practical example `lucidir/model/cbi/myapp-mymodule/netifaces.lua` with the following contents:
 
