@@ -11,7 +11,8 @@ This Reference covers **the basics** of the CBI system.
 
 ## class Map (config, title, description)
 This is the root object of the model.
-* `config:` configuration filename to be mapped, see [UCI documentation](https://openwrt.org/docs/techref/uci) and the files in `/etc/config`
+
+* `config:` configuration filename to be mapped, see [UCI documentation](https://openwrt.org/docs/guide-user/base-system/uci) and the files in `/etc/config`
 * `title:` title shown in the UI
 * `description:` description shown in the UI
 
@@ -40,7 +41,8 @@ Creates a new option
 Allows the user to remove and recreate the configuration section.
 
 #### property .dynamic = false
-Marks this section as dynamic. Dynamic sections can contain an undefinded number of completely userdefined options.
+Marks this section as dynamic.
+Dynamic sections can contain an undefinded number of completely userdefined options.
 
 #### property .optional = true
 Parse optional options
@@ -72,7 +74,8 @@ For all other sections it should return the section name as given in the second 
 Allows the user to remove and recreate the configuration section
 
 #### property .dynamic = false
-Marks this section as dynamic. Dynamic sections can contain an undefinded number of completely userdefined options.
+Marks this section as dynamic.
+Dynamic sections can contain an undefinded number of completely userdefined options.
 
 #### property .optional = true
 Parse optional options
