@@ -1,7 +1,7 @@
 = Installation =
 
 == OpenWrt Feed ==
-# Change to your OpenWRT buildroot [https://openwrt.org/docs/guide-developer/toolchain/use-buildsystem#details_for_downloading_sources see OpenWRT's Build System for more details]
+# Change to your OpenWRT buildroot - [https://openwrt.org/docs/guide-developer/toolchain/use-buildsystem#details_for_downloading_sources see OpenWRT's Build System for more details]
 # Run <tt>./scripts/feeds update</tt>
 # Run <tt>./scripts/feeds install -a -p luci</tt>
 # Type <tt>make menuconfig</tt>
