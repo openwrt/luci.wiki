@@ -5,7 +5,8 @@
 #* see the following for more details:
 #** [https://openwrt.org/docs/guide-developer/toolchain/use-buildsystem#details_for_downloading_sources OpenWRT's build system wiki page]
 #** [https://gitlab.com/openwrt/openwrt/openwrt The OpenWRT source code]
-#*** The feeds script, specifically: [https://gitlab.com/openwrt/openwrt/openwrt/-/blob/master/scripts/feeds <tt>./scripts/feeds</tt>]
+#*** The feeds script: [https://gitlab.com/openwrt/openwrt/openwrt/-/blob/master/scripts/feeds <tt>./scripts/feeds</tt>]
+#*** The feeds config: [https://gitlab.com/openwrt/openwrt/openwrt/-/blob/master/feeds.conf.default <tt>./feeds.conf.default</tt>]
 # Run <tt>./scripts/feeds update</tt>
 # Run <tt>./scripts/feeds install -a -p luci</tt>
 # Type <tt>make menuconfig</tt>
