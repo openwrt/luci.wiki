@@ -37,3 +37,5 @@ From the SDK README.md:
 > 
 > To make dependency handling easier, you can use ./scripts/feeds
 > to install any core package that you need
+
+For the full buildroot, you can see [Installation](https://github.com/openwrt/luci/wiki/Installation)
