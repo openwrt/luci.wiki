@@ -7,6 +7,7 @@
 #** [https://gitlab.com/openwrt/openwrt/openwrt The OpenWRT source code]
 #*** The feeds script: [https://gitlab.com/openwrt/openwrt/openwrt/-/blob/master/scripts/feeds <tt>./scripts/feeds</tt>]
 #*** The feeds config: [https://gitlab.com/openwrt/openwrt/openwrt/-/blob/master/feeds.conf.default <tt>./feeds.conf.default</tt>]
+#* if you just want the SDK (trimmed down buildroot) see [https://github.com/openwrt/luci/wiki/Source-Code#openwrt-sdk Getting the Source Code]
 # Run <tt>./scripts/feeds update</tt>
 # Run <tt>./scripts/feeds install -a -p luci</tt>
 # Type <tt>make menuconfig</tt>
