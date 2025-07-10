@@ -17,3 +17,10 @@ You can checkout the current working branch with:
     git clone https://github.com/openwrt/luci.git
 
 or use the [Github Source Browser](https://github.com/openwrt/luci)
+
+# OpenWRT SDK
+
+LuCI is built using the OpenWRT SDK. You can get a Docker copy here:
+- https://ghcr.io/openwrt/sdk
+  - see for basic usage: https://github.com/openwrt/docker/pkgs/container/sdk#sdk-example
+
