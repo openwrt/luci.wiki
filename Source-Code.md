@@ -24,3 +24,16 @@ LuCI is built using the OpenWRT SDK. You can get a Docker copy here:
 - https://ghcr.io/openwrt/sdk
   - see for basic usage: https://github.com/openwrt/docker/pkgs/container/sdk#sdk-example
 
+From the SDK README.md:
+
+> This is the OpenWrt SDK. _It contains a stripped-down version of
+> the buildroot._ You can use it to test/develop packages without
+> having to compile your own toolchain or any of the libraries
+> included with OpenWrt.
+> 
+> To use it, just put your buildroot-compatible package directory
+> (including its dependencies) in the subdir 'package/' and run
+> 'make' from this directory.
+> 
+> To make dependency handling easier, you can use ./scripts/feeds
+> to install any core package that you need
