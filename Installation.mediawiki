@@ -26,3 +26,9 @@ you have to manually enable the web server to launch it on boot:
 
  root@OpenWrt:~# /etc/init.d/uhttpd enable
  root@OpenWrt:~# /etc/init.d/uhttpd start
+
+== OpenWRT SDK ==
+
+LuCI is built using the OpenWRT SDK. You can get a Docker copy here:
+* https://ghcr.io/openwrt/sdk
+** usage example: https://github.com/openwrt/docker/pkgs/container/sdk#sdk-example
