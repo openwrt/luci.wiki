@@ -1,6 +1,6 @@
 # Writing LuCI CBI models
 
-CBI models are Lua files describing the structure of an UCI config file and the resulting HTML form to be evaluated by the CBI parser.<br />
+[Configuration Bind Interface](https://github.com/openwrt/luci/blob/e75cb4f5ba4030bffb18eec9ca039678b5a508f4/libs/cbi/luasrc/cbi.lua#L2) (CBI) models are Lua files describing the structure of an UCI config file and the resulting HTML form to be evaluated by the CBI parser.<br />
 All CBI model files must return an object of type `luci.cbi.Map`.<br />
 For a commented example of a CBI model, see the [Writing Modules tutorial](./ModulesHowTo).
 
