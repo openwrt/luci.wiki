@@ -13,7 +13,7 @@ Here you'll find official references and howtos regarding the LuCI projects and 
 * [[JsonRpcHowTo|HowTo: Using the JSON-RPC API]]
 * [https://github.com/openwrt/luci/blob/master/CONTRIBUTING.md HowTo: Submitting patches]
 
-* [https://openwrt.github.io/luci/api/ Reference: LuCI API documentation] (Lua)
+* [https://openwrt.github.io/luci/api/ Reference: LuCI API documentation] (Lua); Note: deprecated - Lua will be removed in future. Use ucode rpcd for server side operations. See luci-app-example to get started. 
 * [https://openwrt.github.io/luci/jsapi/ Reference: LuCI JavaScript API documentation] (client-side)
 * [https://openwrt.github.io/luci/api/modules/nixio.html Reference: Nixio API documentation]
 
