@@ -48,7 +48,7 @@ This makes sure your content will be sent to the client with the right content t
 Put any stylesheets, Javascripts, images, ... into `htdocs/luci-static/mytheme`.
 You should refer to this directory in your header and footer templates as: `<%=media%>`. That means for a stylesheet `htdocs/luci-static/mytheme/cascade.css` you would write:
 ```html
-<link rel="stylesheet" href="<%=media%>/cascade.css" />
+<link rel="stylesheet" type="text/css" href="<%=media%>/cascade.css" />
 ```
 
 ## Making the theme selectable
